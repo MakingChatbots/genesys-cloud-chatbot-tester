@@ -77,5 +77,4 @@ export interface ChatGptConfigSection {
 }
 
 export type TestPromptFile =
-  | TestPromptFileBase<GoogleVertexAiConfigSection>
-  | TestPromptFileBase<ChatGptConfigSection>;
+  TestPromptFileBase<GoogleVertexAiConfigSection> | TestPromptFileBase<ChatGptConfigSection>;

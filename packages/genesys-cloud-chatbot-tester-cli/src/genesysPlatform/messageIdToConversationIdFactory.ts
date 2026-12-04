@@ -85,8 +85,7 @@ export interface ConversationIdGetterFailure {
 }
 
 export type ConversationIdGetterResponse =
-  | ConversationIdGetterSuccess
-  | ConversationIdGetterFailure;
+  ConversationIdGetterSuccess | ConversationIdGetterFailure;
 
 export function createConversationIdGetter(
   session: WebMessengerSession,

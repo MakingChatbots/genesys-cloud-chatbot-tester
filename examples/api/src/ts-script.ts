@@ -5,7 +5,7 @@ import {
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-require('dotenv').config({ path: '../../.env' });
+require('dotenv').config({ path: '../../.env', quiet: true });
 
 (async () => {
   // << test-section

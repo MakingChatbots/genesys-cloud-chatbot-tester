@@ -9,7 +9,7 @@ import { describe, afterEach, test, expect } from 'vitest';
 const timeout = 20000; // 20s
 
 // eslint-disable-next-line @typescript-eslint/no-require-imports
-require('dotenv').config({ path: '../../.env' });
+require('dotenv').config({ path: '../../.env', quiet: true });
 
 describe(
   'Using vitest to perform the test',

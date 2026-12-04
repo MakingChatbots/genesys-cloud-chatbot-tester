@@ -13,8 +13,7 @@ interface ValidatePromptScriptInvalidResult {
 }
 
 export type ValidatePromptScriptResult =
-  | ValidatePromptScriptValidResult
-  | ValidatePromptScriptInvalidResult;
+  ValidatePromptScriptValidResult | ValidatePromptScriptInvalidResult;
 
 export function validatePromptScript(testScript: unknown): ValidatePromptScriptResult {
   const { error, value } = schema.validate(testScript);

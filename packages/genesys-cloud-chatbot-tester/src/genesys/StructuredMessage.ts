@@ -57,10 +57,9 @@ export interface StructuredMessageEventBody {
   }[];
 }
 
-export interface StructuredMessage
-  extends SuccessResponse<
-    StructuredMessageTextBody | StructuredMessageStructuredBody | StructuredMessageEventBody
-  > {
+export interface StructuredMessage extends SuccessResponse<
+  StructuredMessageTextBody | StructuredMessageStructuredBody | StructuredMessageEventBody
+> {
   type: 'message';
   class: 'StructuredMessage';
 }

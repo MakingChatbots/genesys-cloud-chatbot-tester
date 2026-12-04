@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-require-imports,no-undef */
 
-require('dotenv').config({ path: '../../.env' });
+require('dotenv').config({ path: '../../.env', quiet: true });
 
 // << test-section
 const WebMsgTester = require('@makingchatbots/genesys-cloud-chatbot-tester');

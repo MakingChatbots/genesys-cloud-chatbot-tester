@@ -9,14 +9,14 @@ export function createYamlFileReader(fsReadFileSync: typeof readFileSync): YamlF
     try {
       content = fsReadFileSync(path, 'utf8');
     } catch (error) {
-      throw new Error(`Failed to read file '${path}'. Reason: ${String(error)}`);
+      throw new Error(`Failed to read file '${path}'. Reason: ${String(error)}`, { cause: error });
     }
 
     let yamlContent: unknown;
     try {
       yamlContent = yaml.load(content);
     } catch (error) {
-      throw new Error(`File '${path}' not valid YAML. Reason: ${String(error)}`);
+      throw new Error(`File '${path}' not valid YAML. Reason: ${String(error)}`, { cause: error });
     }
 
     if (

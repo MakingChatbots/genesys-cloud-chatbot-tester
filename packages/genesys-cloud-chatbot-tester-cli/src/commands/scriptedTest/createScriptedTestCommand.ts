@@ -142,9 +142,8 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
             // Only load when required
             // Also removes 'You are trying to `import` a file after the Vitest environment has been torn down' error due to
             // file-watcher it starts
-            const { configurePlatformClients } = await import(
-              '../../genesysPlatform/configurePlatformClients'
-            );
+            const { configurePlatformClients } =
+              await import('../../genesysPlatform/configurePlatformClients.js');
 
             const clients = await configurePlatformClients(
               genesysEnvValidationResult.genesysVariables,
@@ -218,8 +217,7 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
                 );
 
                 let conversationIdGetter:
-                  | ReturnType<typeof createConversationIdGetter>
-                  | undefined = undefined;
+                  ReturnType<typeof createConversationIdGetter> | undefined = undefined;
                 if (associateId.enabled) {
                   conversationIdGetter = createConversationIdGetter(session, associateId.client);
                 }
@@ -297,7 +295,7 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
             concurrent: options.parallel,
             exitOnError: false,
             collectErrors: false,
-            rendererFallback: () => quietMode,
+            fallbackRendererCondition: () => quietMode,
           },
         );
 

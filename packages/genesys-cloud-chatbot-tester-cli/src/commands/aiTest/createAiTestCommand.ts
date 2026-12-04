@@ -120,7 +120,7 @@ export function createAiTestCommand({
           throw new CommandExpectedlyFailedError();
         }
 
-        let chatCompletionClient: ChatCompletionClient | null = null;
+        let chatCompletionClient: ChatCompletionClient;
         switch (validPromptScript.config.ai.provider) {
           case SupportedAiProviders.ChatGpt: {
             const openAiEnvValidationResult = validateOpenAiEnvVariables(processEnv);
@@ -189,9 +189,7 @@ export function createAiTestCommand({
           outputConfig.writeOut(ui.conversationStartHeader());
         }
 
-        let endConversation: ShouldEndConversationResult = {
-          hasEnded: false,
-        };
+        let endConversation: ShouldEndConversationResult;
 
         let botMessage: Utterance | null = null;
         do {

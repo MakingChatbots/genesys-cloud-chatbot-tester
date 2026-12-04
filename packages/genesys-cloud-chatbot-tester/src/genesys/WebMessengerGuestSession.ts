@@ -1,5 +1,5 @@
 import { ClientOptions, RawData, WebSocket } from 'ws';
-import { v4 as uuidv4 } from 'uuid';
+import { randomUUID } from 'node:crypto';
 import { Response } from './Response';
 import { SessionResponse } from './SessionResponse';
 import { StructuredMessage } from './StructuredMessage';
@@ -56,7 +56,7 @@ export class WebMessengerGuestSession extends EventEmitter {
       new WebSocket(url, options),
   ) {
     super();
-    this.sessionToken = uuidv4();
+    this.sessionToken = randomUUID();
 
     const url = `wss://webmessaging.${this.config.region}/v1?deploymentId=${this.config.deploymentId}`;
     WebMessengerGuestSession.debugger('Connecting to: %s', url);

@@ -33,8 +33,7 @@ interface ValidateTestScriptInvalidResult {
 }
 
 export type ValidateTestScriptResult =
-  | ValidateTestScriptValidResult
-  | ValidateTestScriptInvalidResult;
+  ValidateTestScriptValidResult | ValidateTestScriptInvalidResult;
 
 export function validateTestScript(testScript: unknown): ValidateTestScriptResult {
   const { error, value } = schema.validate(testScript);

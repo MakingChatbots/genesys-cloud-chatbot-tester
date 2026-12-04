@@ -17,8 +17,7 @@ export interface ShouldEndConversationNotEndedResult {
 }
 
 export type ShouldEndConversationResult =
-  | ShouldEndConversationEndedResult
-  | ShouldEndConversationNotEndedResult;
+  ShouldEndConversationEndedResult | ShouldEndConversationNotEndedResult;
 
 export function shouldEndConversation(
   conversation: Pick<Conversation, 'isDisconnected'>,

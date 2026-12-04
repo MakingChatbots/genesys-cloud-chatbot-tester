@@ -384,8 +384,7 @@ export class Conversation {
   ): Promise<string> {
     const timeoutInMs = timeoutInSeconds * 1000;
     const messagesWithTextReceived: (
-      | StructuredMessageTextBody
-      | StructuredMessageStructuredBody
+      StructuredMessageTextBody | StructuredMessageStructuredBody
     )[] = [];
 
     return new Promise<string>((resolve, reject) => {
