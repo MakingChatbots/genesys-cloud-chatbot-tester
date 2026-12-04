@@ -1,10 +1,13 @@
 {
   "name": "@makingchatbots/genesys-cloud-chatbot-tester",
-  "version": "2.0.10",
+  "version": "3.0.0",
   "description": "A testing library for Genesys Cloud Web Messenger chatbots.",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/MakingChatbots/genesys-cloud-chatbot-tester.git"
@@ -24,31 +27,21 @@
     "clean": "rm -rf ./lib",
     "build": "npm run clean && tsc -p tsconfig.json",
     "build:readme": "cd ../.. && build-readme ./packages/genesys-cloud-chatbot-tester/README.md https://github.com/makingchatbots/genesys-cloud-chatbot-tester/tree/main",
-    "test": "vitest run",
-    "lint": "eslint . --ignore-pattern 'lib/*'",
-    "lint:fix": "eslint . --ignore-pattern 'lib/*' --fix"
+    "test": "vitest run"
   },
   "dependencies": {
-    "debug": "^4.3.3",
-    "uuid": "^10.0.0",
-    "ws": "^8.17.1"
+    "debug": "^4.4.3",
+    "ws": "^8.23.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.33.0",
     "@ikerin/build-readme": "^1.1.1",
-    "@sinonjs/fake-timers": "^11.0.0",
-    "@types/debug": "^4.1.8",
-    "@types/node": "^14.14.2",
-    "@types/sinonjs__fake-timers": "^8.1.2",
-    "@types/uuid": "^10.0.0",
-    "@types/ws": "^8.5.5",
-    "eslint": "^9.33.0",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.4",
-    "get-port": "^5.1.1",
-    "prettier": "3.6.2",
-    "typescript": "^5.3.3",
-    "typescript-eslint": "^8.39.1",
-    "vitest": "^3.2.4"
+    "@sinonjs/fake-timers": "^15.5.0",
+    "@types/debug": "^4.1.13",
+    "@types/node": "^24.19.4",
+    "@types/sinonjs__fake-timers": "^15.0.1",
+    "@types/ws": "^8.18.2",
+    "get-port": "^7.2.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

@@ -1,9 +1,13 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from 'vitest';
-import { accessSync, readFileSync } from 'node:fs';
+import type { accessSync } from 'node:fs';
+import type {
+  Conversation,
+  WebMessengerSession,
+} from '@makingchatbots/genesys-cloud-chatbot-tester';
 import { Command } from 'commander';
-import { Conversation, WebMessengerSession } from '@makingchatbots/genesys-cloud-chatbot-tester';
 import stripAnsi from 'strip-ansi';
-import { createCli } from '../../../src/createCli';
+import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
+import { createCli } from '../../../src/createCli.js';
+import type { ReadTextFile } from '../../../src/fileSystem/yamlFileReader.js';
 
 describe('Test script YAML loaded', () => {
   let capturedOutput: {
@@ -11,7 +15,7 @@ describe('Test script YAML loaded', () => {
     stdOut: string[];
   };
 
-  let fsReadFileSync: MockedFunction<typeof readFileSync>;
+  let fsReadFileSync: MockedFunction<ReadTextFile>;
   let fsAccessSync: MockedFunction<typeof accessSync>;
 
   let webMessengerSession: Mocked<Pick<WebMessengerSession, 'on' | 'close'>>;
@@ -21,7 +25,7 @@ describe('Test script YAML loaded', () => {
 
   beforeEach(() => {
     fsAccessSync = vi.fn();
-    fsReadFileSync = vi.fn();
+    fsReadFileSync = vi.fn<ReadTextFile>();
 
     webMessengerSession = { on: vi.fn(), close: vi.fn() };
     conversation = { waitForConversationToStart: vi.fn(), sendText: vi.fn() };
@@ -87,5 +91,32 @@ Scenario Test Results
 ---------------------
 PASS - scenario1
 `);
+  });
+
+  test('Scenario whose conversation fails to start is reported as a failure', async () => {
+    const yaml = `
+config:
+  deploymentId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  region: xxxx.pure.cloud
+scenarios:
+  scenario1:
+    - say: hi from scenario 1
+  scenario2:
+    - say: hi from scenario 2
+`;
+
+    fsReadFileSync.mockReturnValue(yaml);
+    conversation.waitForConversationToStart
+      .mockRejectedValueOnce(new Error('Conversation never started'))
+      .mockResolvedValue(conversation as unknown as Conversation);
+
+    await expect(
+      cli.parseAsync([...['node', '/path/to/cli'], ...['scripted', '/test/path/config.json']]),
+    ).rejects.toBeDefined();
+
+    const stdOut = capturedOutput.stdOut.map(stripAnsi).join('');
+    expect(stdOut).toContain('Conversation never started');
+    expect(stdOut).toContain('FAIL - scenario1');
+    expect(stdOut).toContain('PASS - scenario2');
   });
 });

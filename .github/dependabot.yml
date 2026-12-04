@@ -17,10 +17,6 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      typedoc-deps:
+      biome-deps:
         patterns:
-          - "typedoc*"
-      eslint-deps:
-        patterns:
-          - "eslint*"
-          - "@typescript-eslint/*"
+          - "@biomejs/*"

@@ -1,10 +1,10 @@
+import type { TranscribedMessage } from '@makingchatbots/genesys-cloud-chatbot-tester';
 import chalk from 'chalk';
-import { ValidationError } from 'joi';
-import { ShouldEndConversationEndedResult } from './prompt/shouldEndConversation';
-import { TranscribedMessage } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { PreflightError } from './chatCompletionClients/chatCompletionClient';
-import { PromptGeneratorResult } from './prompt/generation/promptGenerator';
-import { SaveOutputJsResultFailed } from './output/saveOutputJson';
+import type { ValidationError } from 'joi';
+import type { PreflightError } from './chatCompletionClients/chatCompletionClient.js';
+import type { SaveOutputJsResultFailed } from './output/saveOutputJson.js';
+import type { PromptGeneratorResult } from './prompt/generation/promptGenerator.js';
+import type { ShouldEndConversationEndedResult } from './prompt/shouldEndConversation.js';
 
 export class Ui {
   /**

@@ -1,16 +1,17 @@
-import { describe, vi, beforeEach, afterEach, test, expect, MockedFunction } from 'vitest';
-import { accessSync, readFileSync } from 'node:fs';
-import { Command } from 'commander';
+import type { accessSync } from 'node:fs';
 import {
   Conversation,
   WebMessageServerFixture,
   WebMessengerGuestSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import stripAnsi from 'strip-ansi';
+import { Command } from 'commander';
 import getPort from 'get-port';
+import stripAnsi from 'strip-ansi';
+import { afterEach, beforeEach, describe, expect, type MockedFunction, test, vi } from 'vitest';
 import WebSocket from 'ws';
-import { waitForMs } from '../../fixtures/wait';
-import { createCli } from '../../../src/createCli';
+import { createCli } from '../../../src/createCli.js';
+import type { ReadTextFile } from '../../../src/fileSystem/yamlFileReader.js';
+import { waitForMs } from '../../fixtures/wait.js';
 
 const timeout = 50000;
 describe(
@@ -24,7 +25,7 @@ describe(
       stdOut: string[];
     };
 
-    let fsReadFileSync: MockedFunction<typeof readFileSync>;
+    let fsReadFileSync: MockedFunction<ReadTextFile>;
     let fsAccessSync: MockedFunction<typeof accessSync>;
 
     let cli: Command;
@@ -33,7 +34,7 @@ describe(
       genesysServerFixture = new WebMessageServerFixture(await getPort());
 
       fsAccessSync = vi.fn();
-      fsReadFileSync = vi.fn();
+      fsReadFileSync = vi.fn<ReadTextFile>();
 
       capturedOutput = {
         errOut: [],

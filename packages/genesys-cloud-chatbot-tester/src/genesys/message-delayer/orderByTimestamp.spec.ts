@@ -1,9 +1,9 @@
-import { describe, test, expect } from 'vitest';
-import { orderByTimestamp, orderByTimestampResult } from './orderByTimestamp';
-import { Response } from '../Response';
-import { StructuredMessage } from '../StructuredMessage';
-import { SessionResponse, SessionResponseSuccessBody } from '../SessionResponse';
-import { ReceivedMsg } from './ReorderedMessageDelayer';
+import { describe, expect, test } from 'vitest';
+import type { Response } from '../Response.js';
+import type { SessionResponse, SessionResponseSuccessBody } from '../SessionResponse.js';
+import type { StructuredMessage } from '../StructuredMessage.js';
+import { orderByTimestamp, type orderByTimestampResult } from './orderByTimestamp.js';
+import type { ReceivedMsg } from './ReorderedMessageDelayer.js';
 
 function createStructuredMessage(text: string, time: string): StructuredMessage {
   return {

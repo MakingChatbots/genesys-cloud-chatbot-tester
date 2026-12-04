@@ -1,5 +1,6 @@
-import WebSocket, { WebSocketServer } from 'ws';
-import { WebMessageServerConnectionFixture } from './WebMessageServerConnectionFixture';
+import type WebSocket from 'ws';
+import { WebSocketServer } from 'ws';
+import { WebMessageServerConnectionFixture } from './WebMessageServerConnectionFixture.js';
 
 export class WebMessageServerFixture {
   private wss: WebSocketServer;
@@ -21,7 +22,9 @@ export class WebMessageServerFixture {
   }
 
   public close(): void {
-    this.connections.forEach((c) => c.close());
+    for (const c of this.connections) {
+      c.close();
+    }
     this.wss.close();
   }
 }

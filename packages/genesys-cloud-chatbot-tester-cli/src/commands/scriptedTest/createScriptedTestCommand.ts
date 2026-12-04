@@ -1,36 +1,37 @@
-import ci from 'ci-info';
-import { Listr } from 'listr2';
-import * as commander from 'commander';
-import { Command } from 'commander';
 import { accessSync, readFileSync } from 'node:fs';
-import { readableFileValidator } from '../../fileSystem/readableFileValidator';
-import { createYamlFileReader } from '../../fileSystem/yamlFileReader';
-import { extractScenarios } from './testScript/parseTestScript';
 import {
   Conversation,
   ReorderedMessageDelayer,
-  SessionConfig,
+  type SessionConfig,
   SessionTranscriber,
-  TranscribedMessage,
+  type TranscribedMessage,
   WebMessengerGuestSession,
-  WebMessengerSession,
+  type WebMessengerSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { Ui } from './ui';
-import { validateSessionConfig } from './testScript/validateSessionConfig';
-import { validateTestScript } from './testScript/validateTestScript';
-import { ScenarioError, ScenarioSuccess } from './ScenarioResult';
-import { validateGenesysEnvVariables } from '../../genesysPlatform/validateGenesysEnvVariables';
+import ci from 'ci-info';
+import * as commander from 'commander';
+import { Command } from 'commander';
+import { Listr } from 'listr2';
+import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
+import type { ReadTextFile } from '../../fileSystem/yamlFileReader.js';
+import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
 import {
   createConversationIdGetter,
+  type MessageIdToConvoIdClient,
   messageIdToConversationIdFactory,
-  MessageIdToConvoIdClient,
-} from '../../genesysPlatform/messageIdToConversationIdFactory';
-import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError';
-import { RetryTask, tryableTask } from './taskRetry';
+} from '../../genesysPlatform/messageIdToConversationIdFactory.js';
+import { validateGenesysEnvVariables } from '../../genesysPlatform/validateGenesysEnvVariables.js';
+import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
+import type { ScenarioError, ScenarioSuccess } from './ScenarioResult.js';
+import { RetryTask, tryableTask } from './taskRetry.js';
+import { extractScenarios } from './testScript/parseTestScript.js';
+import { validateSessionConfig } from './testScript/validateSessionConfig.js';
+import { validateTestScript } from './testScript/validateTestScript.js';
+import { Ui } from './ui.js';
 
 function parsePositiveInt(value: string) {
   const parsedValue = parseInt(value, 10);
-  if (isNaN(parsedValue)) {
+  if (Number.isNaN(parsedValue)) {
     throw new commander.InvalidArgumentError('Not a number.');
   }
   if (parsedValue <= 0) {
@@ -53,7 +54,7 @@ export interface ScriptedTestCommandDependencies {
     reorderedMessageDelayer: ReorderedMessageDelayer,
   ) => WebMessengerSession;
   conversationFactory?: (session: WebMessengerSession) => Conversation;
-  fsReadFileSync?: typeof readFileSync;
+  fsReadFileSync?: ReadTextFile;
   fsAccessSync?: typeof accessSync;
   /**
    * Quiet mode is used for non-TTY and CI environments, where outputting the progress
@@ -143,7 +144,7 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
             // Also removes 'You are trying to `import` a file after the Vitest environment has been torn down' error due to
             // file-watcher it starts
             const { configurePlatformClients } = await import(
-              '../../genesysPlatform/configurePlatformClients'
+              '../../genesysPlatform/configurePlatformClients.js'
             );
 
             const clients = await configurePlatformClients(
@@ -202,9 +203,11 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
 
         const hasMultipleTests = testScriptScenarios.length > 1;
 
-        const tasks = new Listr<ListrRunContext>(
+        const tasks = new Listr<ListrRunContext, 'default', 'verbose'>(
           testScriptScenarios.map((scenario) => ({
             title: ui.titleOfTask(scenario),
+            // Show the whole transcript under the task, as listr2 v5 did, not just the latest line
+            rendererOptions: { outputBar: Infinity },
             task: (context, task) =>
               tryableTask(async (isRetry) => {
                 const transcription: TranscribedMessage[] = [];
@@ -217,9 +220,7 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
                   reorderedMessageDelayer,
                 );
 
-                let conversationIdGetter:
-                  | ReturnType<typeof createConversationIdGetter>
-                  | undefined = undefined;
+                let conversationIdGetter: ReturnType<typeof createConversationIdGetter> | undefined;
                 if (associateId.enabled) {
                   conversationIdGetter = createConversationIdGetter(session, associateId.client);
                 }
@@ -244,11 +245,11 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
                   },
                 );
 
-                const convo = conversationFactory(session);
-                await convo.waitForConversationToStart();
-
                 let stepError: unknown;
                 try {
+                  const convo = conversationFactory(session);
+                  await convo.waitForConversationToStart();
+
                   for (const step of scenario.steps) {
                     await step(convo, { timeoutInSeconds: options.timeout });
                   }
@@ -297,7 +298,9 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
             concurrent: options.parallel,
             exitOnError: false,
             collectErrors: false,
-            rendererFallback: () => quietMode,
+            fallbackRendererCondition: () => quietMode,
+            // Keep the [STARTED]/[COMPLETED]/[FAILED] log lines listr2 v5 printed in CI
+            fallbackRenderer: 'verbose',
           },
         );
 
@@ -323,7 +326,9 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
           ui.testScriptSummary([...scenariosThatPassed, ...scenariosThatFailed]),
         );
 
-        if (results.scenarioResults.some((r) => !r.hasPassed)) {
+        // A scenario that errored without recording a result must still fail the run
+        const everyScenarioReported = results.scenarioResults.length === testScriptScenarios.length;
+        if (!everyScenarioReported || results.scenarioResults.some((r) => !r.hasPassed)) {
           throw new CommandExpectedlyFailedError();
         }
       },

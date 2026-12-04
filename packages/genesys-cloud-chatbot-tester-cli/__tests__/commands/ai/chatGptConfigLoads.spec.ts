@@ -1,11 +1,11 @@
-import { describe, vi, beforeEach, test, expect, Mocked, MockedFunction } from 'vitest';
 import { Command } from 'commander';
-import { createCli } from '../../../src/createCli';
-import { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient';
-import { readFileSync } from 'node:fs';
+import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
+import type { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient.js';
+import { createCli } from '../../../src/createCli.js';
+import type { ReadTextFile } from '../../../src/fileSystem/yamlFileReader.js';
 
 describe('ChatGPT config', () => {
-  let fsReadFileSync: MockedFunction<typeof readFileSync>;
+  let fsReadFileSync: MockedFunction<ReadTextFile>;
 
   let mockOpenAiChatCompletionClient: Mocked<ChatCompletionClient>;
 
@@ -16,7 +16,7 @@ describe('ChatGPT config', () => {
   };
 
   beforeEach(() => {
-    fsReadFileSync = vi.fn();
+    fsReadFileSync = vi.fn<ReadTextFile>();
 
     capturedOutput = {
       errOut: [],

@@ -1,12 +1,12 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from 'vitest';
-import { ScriptedTestCommandDependencies } from '../../../../src/commands/scriptedTest/createScriptedTestCommand';
-import { readFileSync } from 'node:fs';
+import type { ReorderedMessageDelayer } from '@makingchatbots/genesys-cloud-chatbot-tester';
 import { Command } from 'commander';
-import { createCli } from '../../../../src/createCli';
-import { ReorderedMessageDelayer } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
+import type { ScriptedTestCommandDependencies } from '../../../../src/commands/scriptedTest/createScriptedTestCommand.js';
+import { createCli } from '../../../../src/createCli.js';
+import type { ReadTextFile } from '../../../../src/fileSystem/yamlFileReader.js';
 
 describe('Session Config', () => {
-  let fsReadFileSync: MockedFunction<typeof readFileSync>;
+  let fsReadFileSync: MockedFunction<ReadTextFile>;
 
   let reorderedMessageDelayer: Mocked<Pick<ReorderedMessageDelayer, 'delay' | 'add' | 'on'>>;
   let reorderedMessageDelayerFactory: Mocked<
@@ -20,7 +20,7 @@ describe('Session Config', () => {
   let cli: Command;
 
   beforeEach(() => {
-    fsReadFileSync = vi.fn();
+    fsReadFileSync = vi.fn<ReadTextFile>();
 
     reorderedMessageDelayer = { delay: 0, add: vi.fn(), on: vi.fn() };
     reorderedMessageDelayerFactory = vi.fn().mockReturnValue(reorderedMessageDelayer);

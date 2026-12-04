@@ -1,9 +1,9 @@
-import { TestScriptScenario } from './testScript/parseTestScript';
-import {
+import type {
   TimeoutWaitingForResponseError,
   TranscribedMessage,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { createConversationIdGetter } from '../../genesysPlatform/messageIdToConversationIdFactory';
+import type { createConversationIdGetter } from '../../genesysPlatform/messageIdToConversationIdFactory.js';
+import type { TestScriptScenario } from './testScript/parseTestScript.js';
 
 export interface ScenarioResult {
   wasRetriedDueToUnorderedMessageFailure: boolean;

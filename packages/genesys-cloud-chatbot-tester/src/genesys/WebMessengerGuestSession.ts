@@ -1,13 +1,13 @@
-import { ClientOptions, RawData, WebSocket } from 'ws';
-import { v4 as uuidv4 } from 'uuid';
-import { Response } from './Response';
-import { SessionResponse } from './SessionResponse';
-import { StructuredMessage } from './StructuredMessage';
-import { EventEmitter } from 'events';
+import { randomUUID } from 'node:crypto';
+import { EventEmitter } from 'node:events';
+import type { ClientRequestArgs } from 'node:http';
 import debug from 'debug';
-import { ClientRequestArgs } from 'http';
-import { MessageDelayer } from './message-delayer/MessageDelayer';
-import { ReorderedMessageDelayer } from './message-delayer/ReorderedMessageDelayer';
+import { type ClientOptions, type RawData, WebSocket } from 'ws';
+import type { MessageDelayer } from './message-delayer/MessageDelayer.js';
+import { ReorderedMessageDelayer } from './message-delayer/ReorderedMessageDelayer.js';
+import type { Response } from './Response.js';
+import type { SessionResponse } from './SessionResponse.js';
+import type { StructuredMessage } from './StructuredMessage.js';
 
 export interface WebMessengerSession extends EventEmitter {
   /**
@@ -56,7 +56,7 @@ export class WebMessengerGuestSession extends EventEmitter {
       new WebSocket(url, options),
   ) {
     super();
-    this.sessionToken = uuidv4();
+    this.sessionToken = randomUUID();
 
     const url = `wss://webmessaging.${this.config.region}/v1?deploymentId=${this.config.deploymentId}`;
     WebMessengerGuestSession.debugger('Connecting to: %s', url);

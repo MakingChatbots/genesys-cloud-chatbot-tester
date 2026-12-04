@@ -89,8 +89,13 @@ jobs:
 
   publish_cli:
     name: Publish genesys-cloud-chatbot-tester-cli
-    needs: changes
-    if: needs.changes.outputs.cli == 'true'
+    # The CLI pins an exact library version, so publish the library first. Still run when
+    # the library job was skipped (only the CLI changed), but not if it failed.
+    needs: [changes, publish_lib]
+    if: >-
+      !cancelled()
+      && needs.changes.outputs.cli == 'true'
+      && (needs.publish_lib.result == 'success' || needs.publish_lib.result == 'skipped')
     runs-on: ubuntu-latest
 
     steps:

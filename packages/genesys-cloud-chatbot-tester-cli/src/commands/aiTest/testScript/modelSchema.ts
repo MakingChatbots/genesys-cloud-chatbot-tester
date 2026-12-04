@@ -1,5 +1,5 @@
 import Joi from 'joi';
-import { SupportedAiProviders, TestPromptFile } from './modelTypes';
+import { SupportedAiProviders, type TestPromptFile } from './modelTypes.js';
 
 export const schema = Joi.object<TestPromptFile>({
   config: Joi.object({
@@ -12,6 +12,7 @@ export const schema = Joi.object<TestPromptFile>({
         .required(),
       config: Joi.when('provider', {
         is: SupportedAiProviders.GoogleGemini,
+        // biome-ignore lint/suspicious/noThenProperty: Joi's when() API takes a then key
         then: Joi.object({
           temperature: Joi.number(),
           topK: Joi.number(),
@@ -21,6 +22,7 @@ export const schema = Joi.object<TestPromptFile>({
         }),
       }).when('provider', {
         is: SupportedAiProviders.ChatGpt,
+        // biome-ignore lint/suspicious/noThenProperty: Joi's when() API takes a then key
         then: Joi.object({
           model: Joi.string(),
         }),

@@ -1,14 +1,14 @@
-import { describe, beforeEach, afterEach, test, expect } from 'vitest';
+import getPort from 'get-port';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import WebSocket from 'ws';
 import {
   SessionTranscriber,
-  TranscribedMessage,
-  WebMessageServerConnectionFixture,
+  type TranscribedMessage,
+  type WebMessageServerConnectionFixture,
   WebMessageServerFixture,
   WebMessengerGuestSession,
-} from '../src';
-import WebSocket from 'ws';
-import getPort from 'get-port';
-import { NoDelay } from './fixtures/NoDelay';
+} from '../src/index.js';
+import { NoDelay } from './fixtures/NoDelay.js';
 
 describe('Transcriber', () => {
   let genesysServerFixture: WebMessageServerFixture;

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { validatePromptScript } from './validatePromptScript';
+import { validatePromptScript } from './validatePromptScript.js';
 
 test('Valid', () => {
   const validationResponse = validatePromptScript({

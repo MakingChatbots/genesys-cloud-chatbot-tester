@@ -33,6 +33,7 @@ jobs:
           node-version-file: ".nvmrc"
       - run: npm install
       - run: npm run build
+      - run: npm run typecheck
       - run: npm run test
 
   test-building-docs:

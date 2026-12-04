@@ -9,8 +9,6 @@ flows. The library provides a simple API for interacting with conversations, all
 expectations on replies. It has been designed to run in test frameworks
 (e.g. [Jest](https://jestjs.io/) and [Vitest](https://vitest.dev/)) and standalone scripts.
 
-[Documentation](https://github.com/makingchatbots/genesys-cloud-chatbot-tester/tree/main/docs/api/README.md)
-
 ```typescript
 const session = new WebMessengerGuestSession({
   deploymentId: 'xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx',
@@ -41,7 +39,7 @@ npm install -g @makingchatbots/genesys-cloud-chatbot-tester
 
 Then write a test. In the example below we test the validation of an account number:
 
-> [examples/api/src/js-script.js:(test-section)](https://github.com/makingchatbots/genesys-cloud-chatbot-tester/tree/main/examples/api/src/js-script.js#L5-L33)
+> [examples/api/src/js-script.js:(test-section)](https://github.com/makingchatbots/genesys-cloud-chatbot-tester/tree/main/examples/api/src/js-script.js#L3-L31)
 
 ```javascript
 const WebMsgTester = require('@makingchatbots/genesys-cloud-chatbot-tester');

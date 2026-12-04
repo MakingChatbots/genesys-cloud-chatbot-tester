@@ -1,10 +1,10 @@
-import WebSocket from 'ws';
-import { webMessagePayloads } from './webMessagePayloads';
+import type WebSocket from 'ws';
+import { webMessagePayloads } from './webMessagePayloads.js';
 
 export class WebMessageServerConnectionFixture {
   constructor(private readonly ws: WebSocket) {}
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // biome-ignore lint/suspicious/noExplicitAny: test fixture returns arbitrary parsed JSON
   public async waitForMessage(): Promise<any> {
     return new Promise((resolve, reject) => {
       this.ws.on('message', function message(data) {

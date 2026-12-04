@@ -1,13 +1,13 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from 'vitest';
-import { readFileSync } from 'node:fs';
 import { Command } from 'commander';
-import { createCli } from '../../../src/createCli';
-import { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient';
 import stripAnsi from 'strip-ansi';
-import * as googleGemini from '../../../src/commands/aiTest/chatCompletionClients/googleGemini/createChatCompletionClient';
+import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
+import type { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient.js';
+import type * as googleGemini from '../../../src/commands/aiTest/chatCompletionClients/googleGemini/createChatCompletionClient.js';
+import { createCli } from '../../../src/createCli.js';
+import type { ReadTextFile } from '../../../src/fileSystem/yamlFileReader.js';
 
 describe('Google Gemini config', () => {
-  let fsReadFileSync: MockedFunction<typeof readFileSync>;
+  let fsReadFileSync: MockedFunction<ReadTextFile>;
 
   let mockGoogleAiChatCompletionClientFactory: MockedFunction<
     typeof googleGemini.createChatCompletionClient
@@ -37,7 +37,7 @@ describe('Google Gemini config', () => {
       stdOut: [],
     };
     // Using `as any` here to bypass issues with mocking an overloaded function
-    fsReadFileSync = vi.fn();
+    fsReadFileSync = vi.fn<ReadTextFile>();
 
     processEnv = {};
 

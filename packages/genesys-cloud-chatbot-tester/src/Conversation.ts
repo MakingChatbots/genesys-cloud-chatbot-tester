@@ -1,10 +1,10 @@
-import { WebMessengerSession } from './genesys/WebMessengerGuestSession';
-import {
+import type {
   StructuredMessage,
   StructuredMessageEventBody,
   StructuredMessageStructuredBody,
   StructuredMessageTextBody,
-} from './genesys/StructuredMessage';
+} from './genesys/StructuredMessage.js';
+import type { WebMessengerSession } from './genesys/WebMessengerGuestSession.js';
 
 export class DisconnectError extends Error {
   constructor(message: string) {
@@ -180,7 +180,7 @@ export class Conversation {
         return;
       }
 
-      let timeout: NodeJS.Timeout | undefined = undefined;
+      let timeout: NodeJS.Timeout | undefined;
 
       const checkMessage = (event: StructuredMessage): void => {
         if (
@@ -389,7 +389,7 @@ export class Conversation {
     )[] = [];
 
     return new Promise<string>((resolve, reject) => {
-      let timeout: NodeJS.Timeout | undefined = undefined;
+      let timeout: NodeJS.Timeout | undefined;
 
       const checkMessage = (event: StructuredMessage): void => {
         if (

@@ -1,6 +1,6 @@
-import { ValidationError } from 'joi';
-import { TestPromptFile } from './modelTypes';
-import { schema } from './modelSchema';
+import type { ValidationError } from 'joi';
+import { schema } from './modelSchema.js';
+import type { TestPromptFile } from './modelTypes.js';
 
 interface ValidatePromptScriptValidResult {
   validPromptScript: TestPromptFile;

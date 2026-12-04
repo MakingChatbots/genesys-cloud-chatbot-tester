@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
-import { promptGenerator } from './promptGenerator';
-import { AiScenarioSetupSection } from '../../testScript/modelTypes';
+import type { AiScenarioSetupSection } from '../../testScript/modelTypes.js';
+import { promptGenerator } from './promptGenerator.js';
 
 test('Placeholders are replaced if value present', () => {
   const scenario: Pick<AiScenarioSetupSection, 'prompt' | 'placeholders'> = {

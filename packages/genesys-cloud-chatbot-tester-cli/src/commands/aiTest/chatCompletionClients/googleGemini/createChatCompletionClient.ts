@@ -1,12 +1,12 @@
-import { ContentListUnion, GoogleGenAI } from '@google/genai';
-import {
+import { type ContentListUnion, GoogleGenAI } from '@google/genai';
+import type { GoogleGeminiConfig } from '../../testScript/modelTypes.js';
+import type {
   BotUtterance,
   ChatCompletionClient,
   CustomerUtterance,
   PreflightResult,
   Utterance,
-} from '../chatCompletionClient';
-import { GoogleGeminiConfig } from '../../testScript/modelTypes';
+} from '../chatCompletionClient.js';
 
 export function createChatCompletionClient({
   model,

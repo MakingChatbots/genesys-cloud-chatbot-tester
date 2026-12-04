@@ -1,6 +1,6 @@
-import { WebMessengerSession } from '../genesys/WebMessengerGuestSession';
-import { StructuredMessage } from '../genesys/StructuredMessage';
-import { EventEmitter } from 'events';
+import { EventEmitter } from 'node:events';
+import type { StructuredMessage } from '../genesys/StructuredMessage.js';
+import type { WebMessengerSession } from '../genesys/WebMessengerGuestSession.js';
 
 export interface TranscribedMessage {
   who: string;

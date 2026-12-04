@@ -1,11 +1,11 @@
-import {
+import OpenAI from 'openai';
+import type { ChatGptConfig } from '../../testScript/modelTypes.js';
+import type {
   BotUtterance,
   ChatCompletionClient,
   PreflightResult,
   Utterance,
-} from '../chatCompletionClient';
-import OpenAI from 'openai';
-import { ChatGptConfig } from '../../testScript/modelTypes';
+} from '../chatCompletionClient.js';
 
 export function createChatCompletionClient(
   { model = 'gpt-5' }: ChatGptConfig,

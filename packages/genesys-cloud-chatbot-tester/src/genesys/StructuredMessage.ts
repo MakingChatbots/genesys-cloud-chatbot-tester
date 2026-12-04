@@ -1,4 +1,4 @@
-import { SuccessResponse } from './Response';
+import type { SuccessResponse } from './Response.js';
 
 export interface StructuredMessageTextBody {
   type: 'Text';

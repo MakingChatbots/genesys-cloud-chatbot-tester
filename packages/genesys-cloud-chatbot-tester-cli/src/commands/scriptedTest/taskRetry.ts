@@ -9,8 +9,9 @@ export async function tryableTask(func: (isRetry: boolean) => Promise<void>): Pr
   try {
     await func(false);
   } catch (e) {
-    if (e instanceof RetryTask) {
-      await func(true);
+    if (!(e instanceof RetryTask)) {
+      throw e;
     }
+    await func(true);
   }
 }

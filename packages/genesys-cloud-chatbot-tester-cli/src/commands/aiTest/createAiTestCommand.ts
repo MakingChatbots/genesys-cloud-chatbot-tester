@@ -1,30 +1,36 @@
-import { Command } from 'commander';
 import { accessSync, readFileSync, writeFileSync } from 'node:fs';
-
 import {
   Conversation,
-  SessionConfig,
+  type SessionConfig,
   SessionTranscriber,
-  TranscribedMessage,
+  type TranscribedMessage,
   WebMessengerGuestSession,
-  WebMessengerSession,
+  type WebMessengerSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { Ui } from './ui';
-import { validateSessionConfig } from './validateSessionConfig';
-import { shouldEndConversation, ShouldEndConversationResult } from './prompt/shouldEndConversation';
-import { readableFileValidator } from '../../fileSystem/readableFileValidator';
-import { createYamlFileReader } from '../../fileSystem/yamlFileReader';
-import { validatePromptScript } from './testScript/validatePromptScript';
-import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError';
-import { SupportedAiProviders } from './testScript/modelTypes';
-import * as googleGemini from './chatCompletionClients/googleGemini/createChatCompletionClient';
-import * as openAi from './chatCompletionClients/chatGpt/createChatCompletionClient';
-import { ChatCompletionClient, Utterance } from './chatCompletionClients/chatCompletionClient';
-import { validateOpenAiEnvVariables } from './chatCompletionClients/chatGpt/validateOpenAiEnvVariables';
-import { promptGenerator } from './prompt/generation/promptGenerator';
-import { writableDirValidator } from '../../fileSystem/writableDirValidator';
-import { saveOutputJs } from './output/saveOutputJson';
-import { DisconnectError } from '@makingchatbots/genesys-cloud-chatbot-tester/lib/Conversation';
+import { DisconnectError } from '@makingchatbots/genesys-cloud-chatbot-tester/lib/Conversation.js';
+import { Command } from 'commander';
+import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
+import { writableDirValidator } from '../../fileSystem/writableDirValidator.js';
+import type { ReadTextFile } from '../../fileSystem/yamlFileReader.js';
+import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
+import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
+import type {
+  ChatCompletionClient,
+  Utterance,
+} from './chatCompletionClients/chatCompletionClient.js';
+import * as openAi from './chatCompletionClients/chatGpt/createChatCompletionClient.js';
+import { validateOpenAiEnvVariables } from './chatCompletionClients/chatGpt/validateOpenAiEnvVariables.js';
+import * as googleGemini from './chatCompletionClients/googleGemini/createChatCompletionClient.js';
+import { saveOutputJs } from './output/saveOutputJson.js';
+import { promptGenerator } from './prompt/generation/promptGenerator.js';
+import {
+  type ShouldEndConversationResult,
+  shouldEndConversation,
+} from './prompt/shouldEndConversation.js';
+import { SupportedAiProviders } from './testScript/modelTypes.js';
+import { validatePromptScript } from './testScript/validatePromptScript.js';
+import { Ui } from './ui.js';
+import { validateSessionConfig } from './validateSessionConfig.js';
 
 export interface AiTestCommandDependencies {
   command?: Command;
@@ -34,7 +40,7 @@ export interface AiTestCommandDependencies {
   webMessengerSessionFactory?: (sessionConfig: SessionConfig) => WebMessengerSession;
   conversationFactory?: (session: WebMessengerSession) => Conversation;
   processEnv?: NodeJS.ProcessEnv;
-  fsReadFileSync?: typeof readFileSync;
+  fsReadFileSync?: ReadTextFile;
   fsWriteFileSync?: typeof writeFileSync;
   fsAccessSync?: typeof accessSync;
 }
@@ -120,7 +126,7 @@ export function createAiTestCommand({
           throw new CommandExpectedlyFailedError();
         }
 
-        let chatCompletionClient: ChatCompletionClient | null = null;
+        let chatCompletionClient: ChatCompletionClient;
         switch (validPromptScript.config.ai.provider) {
           case SupportedAiProviders.ChatGpt: {
             const openAiEnvValidationResult = validateOpenAiEnvVariables(processEnv);
@@ -189,9 +195,7 @@ export function createAiTestCommand({
           outputConfig.writeOut(ui.conversationStartHeader());
         }
 
-        let endConversation: ShouldEndConversationResult = {
-          hasEnded: false,
-        };
+        let endConversation: ShouldEndConversationResult;
 
         let botMessage: Utterance | null = null;
         do {

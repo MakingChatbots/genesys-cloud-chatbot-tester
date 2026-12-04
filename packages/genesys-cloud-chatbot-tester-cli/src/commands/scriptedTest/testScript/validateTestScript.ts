@@ -1,5 +1,5 @@
-import Joi, { ValidationError } from 'joi';
-import { TestScriptFile } from './parseTestScript';
+import Joi, { type ValidationError } from 'joi';
+import type { TestScriptFile } from './parseTestScript.js';
 
 const schema = Joi.object({
   config: Joi.object({

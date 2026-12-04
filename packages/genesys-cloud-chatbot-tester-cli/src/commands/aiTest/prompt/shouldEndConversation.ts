@@ -1,6 +1,6 @@
-import { containsTerminatingPhrases } from './containsTerminatingPhrases';
-import { Utterance } from '../chatCompletionClients/chatCompletionClient';
-import { Conversation } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import type { Conversation } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import type { Utterance } from '../chatCompletionClients/chatCompletionClient.js';
+import { containsTerminatingPhrases } from './containsTerminatingPhrases.js';
 
 interface Reason {
   type: 'fail' | 'pass';

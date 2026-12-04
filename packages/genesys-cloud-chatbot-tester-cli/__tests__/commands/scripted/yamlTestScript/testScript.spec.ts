@@ -1,16 +1,17 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction } from 'vitest';
-import { accessSync, readFileSync } from 'node:fs';
+import type { accessSync } from 'node:fs';
 import { Command } from 'commander';
-import { createCli } from '../../../../src/createCli';
+import { beforeEach, describe, expect, type MockedFunction, test, vi } from 'vitest';
+import { createCli } from '../../../../src/createCli.js';
+import type { ReadTextFile } from '../../../../src/fileSystem/yamlFileReader.js';
 
 describe('Test-script read from disk', () => {
-  let fsReadFileSync: MockedFunction<typeof readFileSync>;
+  let fsReadFileSync: MockedFunction<ReadTextFile>;
   let fsAccessSync: MockedFunction<typeof accessSync>;
 
   let cli: Command;
 
   beforeEach(() => {
-    fsReadFileSync = vi.fn();
+    fsReadFileSync = vi.fn<ReadTextFile>();
     fsAccessSync = vi.fn();
 
     const cliCommand = new Command().exitOverride(() => {
