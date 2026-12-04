@@ -17,9 +17,6 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      typedoc-deps:
-        patterns:
-          - "typedoc*"
       biome-deps:
         patterns:
           - "@biomejs/*"

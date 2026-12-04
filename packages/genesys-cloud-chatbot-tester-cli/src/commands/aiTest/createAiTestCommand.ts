@@ -11,6 +11,7 @@ import { DisconnectError } from '@makingchatbots/genesys-cloud-chatbot-tester/li
 import { Command } from 'commander';
 import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
 import { writableDirValidator } from '../../fileSystem/writableDirValidator.js';
+import type { ReadTextFile } from '../../fileSystem/yamlFileReader.js';
 import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
 import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
 import type {
@@ -39,7 +40,7 @@ export interface AiTestCommandDependencies {
   webMessengerSessionFactory?: (sessionConfig: SessionConfig) => WebMessengerSession;
   conversationFactory?: (session: WebMessengerSession) => Conversation;
   processEnv?: NodeJS.ProcessEnv;
-  fsReadFileSync?: typeof readFileSync;
+  fsReadFileSync?: ReadTextFile;
   fsWriteFileSync?: typeof writeFileSync;
   fsAccessSync?: typeof accessSync;
 }

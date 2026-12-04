@@ -1,9 +1,21 @@
-import type { readFileSync } from 'node:fs';
 import * as yaml from 'js-yaml';
+
+/**
+ * The part of `fs.readFileSync` the CLI relies on. Narrower than `typeof readFileSync`
+ * so test doubles can implement it without matching every Node overload.
+ */
+export type ReadTextFile = (path: string, encoding: 'utf8') => string;
 
 export type YamlFileReader = (path: string) => Record<string, unknown>;
 
-export function createYamlFileReader(fsReadFileSync: typeof readFileSync): YamlFileReader {
+/**
+ * js-yaml 5 defaults to the YAML 1.2 core schema, which dropped `<<` merge keys.
+ * Test scripts written for js-yaml 4 may share config or steps through anchors and
+ * merge keys, so keep supporting them.
+ */
+const schema = yaml.CORE_SCHEMA.withTags(yaml.mergeTag);
+
+export function createYamlFileReader(fsReadFileSync: ReadTextFile): YamlFileReader {
   return (path: string): Record<string, unknown> => {
     let content: string;
     try {
@@ -14,7 +26,7 @@ export function createYamlFileReader(fsReadFileSync: typeof readFileSync): YamlF
 
     let yamlContent: unknown;
     try {
-      yamlContent = yaml.load(content);
+      yamlContent = yaml.load(content, { schema });
     } catch (error) {
       throw new Error(`File '${path}' not valid YAML. Reason: ${String(error)}`, { cause: error });
     }

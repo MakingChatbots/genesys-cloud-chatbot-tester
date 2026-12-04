@@ -1,20 +1,20 @@
-import type { readFileSync } from 'node:fs';
 import { Command } from 'commander';
 import stripAnsi from 'strip-ansi';
 import { beforeEach, describe, expect, type MockedFunction, test, vi } from 'vitest';
 import { createCli } from '../../../../src/createCli.js';
+import type { ReadTextFile } from '../../../../src/fileSystem/yamlFileReader.js';
 
 describe('YAML file Validated', () => {
   let capturedOutput: {
     errOut: string[];
   };
 
-  let fsReadFileSync: MockedFunction<typeof readFileSync>;
+  let fsReadFileSync: MockedFunction<ReadTextFile>;
 
   let cli: Command;
 
   beforeEach(() => {
-    fsReadFileSync = vi.fn();
+    fsReadFileSync = vi.fn<ReadTextFile>();
 
     const webMessengerSession = { on: vi.fn(), close: vi.fn() };
     const conversation = { waitForConversationToStart: vi.fn(), sendText: vi.fn() };

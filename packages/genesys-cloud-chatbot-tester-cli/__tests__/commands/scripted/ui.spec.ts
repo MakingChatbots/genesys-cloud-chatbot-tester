@@ -1,4 +1,4 @@
-import type { accessSync, readFileSync } from 'node:fs';
+import type { accessSync } from 'node:fs';
 import type {
   Conversation,
   WebMessengerSession,
@@ -7,6 +7,7 @@ import { Command } from 'commander';
 import stripAnsi from 'strip-ansi';
 import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
 import { createCli } from '../../../src/createCli.js';
+import type { ReadTextFile } from '../../../src/fileSystem/yamlFileReader.js';
 
 describe('Test script YAML loaded', () => {
   let capturedOutput: {
@@ -14,7 +15,7 @@ describe('Test script YAML loaded', () => {
     stdOut: string[];
   };
 
-  let fsReadFileSync: MockedFunction<typeof readFileSync>;
+  let fsReadFileSync: MockedFunction<ReadTextFile>;
   let fsAccessSync: MockedFunction<typeof accessSync>;
 
   let webMessengerSession: Mocked<Pick<WebMessengerSession, 'on' | 'close'>>;
@@ -24,7 +25,7 @@ describe('Test script YAML loaded', () => {
 
   beforeEach(() => {
     fsAccessSync = vi.fn();
-    fsReadFileSync = vi.fn();
+    fsReadFileSync = vi.fn<ReadTextFile>();
 
     webMessengerSession = { on: vi.fn(), close: vi.fn() };
     conversation = { waitForConversationToStart: vi.fn(), sendText: vi.fn() };

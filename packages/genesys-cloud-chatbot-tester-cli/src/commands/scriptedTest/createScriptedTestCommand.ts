@@ -13,6 +13,7 @@ import * as commander from 'commander';
 import { Command } from 'commander';
 import { Listr } from 'listr2';
 import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
+import type { ReadTextFile } from '../../fileSystem/yamlFileReader.js';
 import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
 import {
   createConversationIdGetter,
@@ -53,7 +54,7 @@ export interface ScriptedTestCommandDependencies {
     reorderedMessageDelayer: ReorderedMessageDelayer,
   ) => WebMessengerSession;
   conversationFactory?: (session: WebMessengerSession) => Conversation;
-  fsReadFileSync?: typeof readFileSync;
+  fsReadFileSync?: ReadTextFile;
   fsAccessSync?: typeof accessSync;
   /**
    * Quiet mode is used for non-TTY and CI environments, where outputting the progress
