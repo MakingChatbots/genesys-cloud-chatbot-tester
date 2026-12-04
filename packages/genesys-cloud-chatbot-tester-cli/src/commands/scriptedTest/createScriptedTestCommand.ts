@@ -203,9 +203,11 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
 
         const hasMultipleTests = testScriptScenarios.length > 1;
 
-        const tasks = new Listr<ListrRunContext>(
+        const tasks = new Listr<ListrRunContext, 'default', 'verbose'>(
           testScriptScenarios.map((scenario) => ({
             title: ui.titleOfTask(scenario),
+            // Show the whole transcript under the task, as listr2 v5 did, not just the latest line
+            rendererOptions: { outputBar: Infinity },
             task: (context, task) =>
               tryableTask(async (isRetry) => {
                 const transcription: TranscribedMessage[] = [];
@@ -243,11 +245,11 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
                   },
                 );
 
-                const convo = conversationFactory(session);
-                await convo.waitForConversationToStart();
-
                 let stepError: unknown;
                 try {
+                  const convo = conversationFactory(session);
+                  await convo.waitForConversationToStart();
+
                   for (const step of scenario.steps) {
                     await step(convo, { timeoutInSeconds: options.timeout });
                   }
@@ -297,6 +299,8 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
             exitOnError: false,
             collectErrors: false,
             fallbackRendererCondition: () => quietMode,
+            // Keep the [STARTED]/[COMPLETED]/[FAILED] log lines listr2 v5 printed in CI
+            fallbackRenderer: 'verbose',
           },
         );
 
@@ -322,7 +326,9 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
           ui.testScriptSummary([...scenariosThatPassed, ...scenariosThatFailed]),
         );
 
-        if (results.scenarioResults.some((r) => !r.hasPassed)) {
+        // A scenario that errored without recording a result must still fail the run
+        const everyScenarioReported = results.scenarioResults.length === testScriptScenarios.length;
+        if (!everyScenarioReported || results.scenarioResults.some((r) => !r.hasPassed)) {
           throw new CommandExpectedlyFailedError();
         }
       },

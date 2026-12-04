@@ -9,11 +9,18 @@ export type ReadTextFile = (path: string, encoding: 'utf8') => string;
 export type YamlFileReader = (path: string) => Record<string, unknown>;
 
 /**
- * js-yaml 5 defaults to the YAML 1.2 core schema, which dropped `<<` merge keys.
- * Test scripts written for js-yaml 4 may share config or steps through anchors and
- * merge keys, so keep supporting them.
+ * js-yaml 5 defaults to the YAML 1.2 core schema, which dropped `<<` merge keys and
+ * the timestamp, binary, omap, pairs and set tags that js-yaml 4 loaded by default.
+ * Add them back so test scripts written for CLI 3.x load the same way.
  */
-const schema = yaml.CORE_SCHEMA.withTags(yaml.mergeTag);
+const schema = yaml.CORE_SCHEMA.withTags(
+  yaml.mergeTag,
+  yaml.timestampTag,
+  yaml.binaryTag,
+  yaml.omapTag,
+  yaml.pairsTag,
+  yaml.setTag,
+);
 
 export function createYamlFileReader(fsReadFileSync: ReadTextFile): YamlFileReader {
   return (path: string): Record<string, unknown> => {

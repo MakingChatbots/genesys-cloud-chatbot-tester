@@ -92,4 +92,31 @@ Scenario Test Results
 PASS - scenario1
 `);
   });
+
+  test('Scenario whose conversation fails to start is reported as a failure', async () => {
+    const yaml = `
+config:
+  deploymentId: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
+  region: xxxx.pure.cloud
+scenarios:
+  scenario1:
+    - say: hi from scenario 1
+  scenario2:
+    - say: hi from scenario 2
+`;
+
+    fsReadFileSync.mockReturnValue(yaml);
+    conversation.waitForConversationToStart
+      .mockRejectedValueOnce(new Error('Conversation never started'))
+      .mockResolvedValue(conversation as unknown as Conversation);
+
+    await expect(
+      cli.parseAsync([...['node', '/path/to/cli'], ...['scripted', '/test/path/config.json']]),
+    ).rejects.toBeDefined();
+
+    const stdOut = capturedOutput.stdOut.map(stripAnsi).join('');
+    expect(stdOut).toContain('Conversation never started');
+    expect(stdOut).toContain('FAIL - scenario1');
+    expect(stdOut).toContain('PASS - scenario2');
+  });
 });

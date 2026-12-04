@@ -38,6 +38,23 @@ scenarios:
     });
   });
 
+  test('loads dates as Date objects, as js-yaml 4 did', () => {
+    const read = readerFor('date: 2024-01-01');
+
+    expect(read('/test/path.yaml').date).toStrictEqual(new Date('2024-01-01T00:00:00Z'));
+  });
+
+  test('accepts the explicit tags js-yaml 4 supported by default', () => {
+    const read = readerFor(`
+binary: !!binary aGk=
+omap: !!omap [{x: 1}, {y: 2}]
+pairs: !!pairs [{x: 1}, {x: 2}]
+set: !!set {x, y}
+`);
+
+    expect(() => read('/test/path.yaml')).not.toThrow();
+  });
+
   test('rejects invalid YAML', () => {
     const read = readerFor('config: [unclosed');
 
