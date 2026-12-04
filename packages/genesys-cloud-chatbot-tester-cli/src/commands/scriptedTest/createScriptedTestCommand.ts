@@ -1,36 +1,36 @@
-import ci from 'ci-info';
-import { Listr } from 'listr2';
-import * as commander from 'commander';
-import { Command } from 'commander';
 import { accessSync, readFileSync } from 'node:fs';
-import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
-import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
-import { extractScenarios } from './testScript/parseTestScript.js';
 import {
   Conversation,
   ReorderedMessageDelayer,
-  SessionConfig,
+  type SessionConfig,
   SessionTranscriber,
-  TranscribedMessage,
+  type TranscribedMessage,
   WebMessengerGuestSession,
-  WebMessengerSession,
+  type WebMessengerSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { Ui } from './ui.js';
-import { validateSessionConfig } from './testScript/validateSessionConfig.js';
-import { validateTestScript } from './testScript/validateTestScript.js';
-import { ScenarioError, ScenarioSuccess } from './ScenarioResult.js';
-import { validateGenesysEnvVariables } from '../../genesysPlatform/validateGenesysEnvVariables.js';
+import ci from 'ci-info';
+import * as commander from 'commander';
+import { Command } from 'commander';
+import { Listr } from 'listr2';
+import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
+import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
 import {
   createConversationIdGetter,
+  type MessageIdToConvoIdClient,
   messageIdToConversationIdFactory,
-  MessageIdToConvoIdClient,
 } from '../../genesysPlatform/messageIdToConversationIdFactory.js';
+import { validateGenesysEnvVariables } from '../../genesysPlatform/validateGenesysEnvVariables.js';
 import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
+import type { ScenarioError, ScenarioSuccess } from './ScenarioResult.js';
 import { RetryTask, tryableTask } from './taskRetry.js';
+import { extractScenarios } from './testScript/parseTestScript.js';
+import { validateSessionConfig } from './testScript/validateSessionConfig.js';
+import { validateTestScript } from './testScript/validateTestScript.js';
+import { Ui } from './ui.js';
 
 function parsePositiveInt(value: string) {
   const parsedValue = parseInt(value, 10);
-  if (isNaN(parsedValue)) {
+  if (Number.isNaN(parsedValue)) {
     throw new commander.InvalidArgumentError('Not a number.');
   }
   if (parsedValue <= 0) {
@@ -142,8 +142,9 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
             // Only load when required
             // Also removes 'You are trying to `import` a file after the Vitest environment has been torn down' error due to
             // file-watcher it starts
-            const { configurePlatformClients } =
-              await import('../../genesysPlatform/configurePlatformClients.js');
+            const { configurePlatformClients } = await import(
+              '../../genesysPlatform/configurePlatformClients.js'
+            );
 
             const clients = await configurePlatformClients(
               genesysEnvValidationResult.genesysVariables,
@@ -216,8 +217,7 @@ GENESYSCLOUD_OAUTHCLIENT_SECRET`,
                   reorderedMessageDelayer,
                 );
 
-                let conversationIdGetter:
-                  ReturnType<typeof createConversationIdGetter> | undefined = undefined;
+                let conversationIdGetter: ReturnType<typeof createConversationIdGetter> | undefined;
                 if (associateId.enabled) {
                   conversationIdGetter = createConversationIdGetter(session, associateId.client);
                 }

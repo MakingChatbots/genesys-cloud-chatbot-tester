@@ -1,8 +1,8 @@
-import { describe, vi, beforeEach, test, expect, Mocked, MockedFunction } from 'vitest';
+import type { readFileSync } from 'node:fs';
 import { Command } from 'commander';
+import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
+import type { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient.js';
 import { createCli } from '../../../src/createCli.js';
-import { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient.js';
-import { readFileSync } from 'node:fs';
 
 describe('ChatGPT config', () => {
   let fsReadFileSync: MockedFunction<typeof readFileSync>;

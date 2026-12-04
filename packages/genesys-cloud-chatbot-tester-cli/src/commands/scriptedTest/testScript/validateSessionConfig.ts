@@ -1,5 +1,5 @@
-import { SessionConfig } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import Joi, { ValidationError } from 'joi';
+import type { SessionConfig } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import Joi, { type ValidationError } from 'joi';
 
 const schema = Joi.object({
   deploymentId: Joi.string().required(),

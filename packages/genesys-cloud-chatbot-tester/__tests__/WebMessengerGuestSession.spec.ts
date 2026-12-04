@@ -1,8 +1,12 @@
-import { describe, vi, beforeEach, afterEach, test, expect } from 'vitest';
-import { StructuredMessage, WebMessageServerFixture, WebMessengerGuestSession } from '../src';
-import WebSocket from 'ws';
 import getPort from 'get-port';
-import { NoDelay } from './fixtures/NoDelay';
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
+import WebSocket from 'ws';
+import {
+  type StructuredMessage,
+  WebMessageServerFixture,
+  WebMessengerGuestSession,
+} from '../src/index.js';
+import { NoDelay } from './fixtures/NoDelay.js';
 
 describe('WebMessengerGuestSession', () => {
   let genesysServerFixture: WebMessageServerFixture;

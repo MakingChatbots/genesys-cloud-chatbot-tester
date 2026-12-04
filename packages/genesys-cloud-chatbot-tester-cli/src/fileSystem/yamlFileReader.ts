@@ -1,10 +1,10 @@
-import { readFileSync } from 'node:fs';
+import type { readFileSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 
 export type YamlFileReader = (path: string) => Record<string, unknown>;
 
 export function createYamlFileReader(fsReadFileSync: typeof readFileSync): YamlFileReader {
-  return function (path: string): Record<string, unknown> {
+  return (path: string): Record<string, unknown> => {
     let content: string;
     try {
       content = fsReadFileSync(path, 'utf8');

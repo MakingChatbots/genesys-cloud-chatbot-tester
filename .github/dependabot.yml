@@ -20,7 +20,6 @@ updates:
       typedoc-deps:
         patterns:
           - "typedoc*"
-      eslint-deps:
+      biome-deps:
         patterns:
-          - "eslint*"
-          - "@typescript-eslint/*"
+          - "@biomejs/*"

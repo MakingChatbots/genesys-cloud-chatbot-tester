@@ -27,8 +27,6 @@
     "clean": "rm -rf ./lib",
     "build": "npm run clean && tsc -p tsconfig.json",
     "test": "vitest run",
-    "lint": "eslint . --ignore-pattern 'lib/*'",
-    "lint:fix": "eslint . --ignore-pattern 'lib/*' --fix",
     "test:execute:scripted": "tsx src/index.ts scripted ../../examples/cli-scripted-tests/example-pass.yml -id $DEPLOYMENT_ID -r $REGION -p 10",
     "test:execute:scripted:help": "tsx src/index.ts --help",
     "test:execute:ai": "tsx src/index.ts ai $TEST_FILE_PATH -id $DEPLOYMENT_ID -r $REGION -o ./test-outputs",
@@ -52,18 +50,12 @@
     "purecloud-platform-client-v2": "^267.1.0"
   },
   "devDependencies": {
-    "@eslint/js": "^10.0.1",
     "@types/humanize-duration": "^3.27.4",
     "@types/node": "^24.19.4",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-prettier": "^5.5.7",
     "get-port": "^7.2.0",
-    "prettier": "3.10.2",
     "strip-ansi": "^7.2.0",
     "tsx": "^4.23.15",
     "typescript": "^5.9.3",
-    "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",
     "vitest-when": "^1.0.0"
   }

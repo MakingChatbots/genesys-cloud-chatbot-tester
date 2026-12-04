@@ -1,6 +1,6 @@
+import type { Conversation } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import type { Utterance } from '../chatCompletionClients/chatCompletionClient.js';
 import { containsTerminatingPhrases } from './containsTerminatingPhrases.js';
-import { Utterance } from '../chatCompletionClients/chatCompletionClient.js';
-import { Conversation } from '@makingchatbots/genesys-cloud-chatbot-tester';
 
 interface Reason {
   type: 'fail' | 'pass';
@@ -17,7 +17,8 @@ export interface ShouldEndConversationNotEndedResult {
 }
 
 export type ShouldEndConversationResult =
-  ShouldEndConversationEndedResult | ShouldEndConversationNotEndedResult;
+  | ShouldEndConversationEndedResult
+  | ShouldEndConversationNotEndedResult;
 
 export function shouldEndConversation(
   conversation: Pick<Conversation, 'isDisconnected'>,

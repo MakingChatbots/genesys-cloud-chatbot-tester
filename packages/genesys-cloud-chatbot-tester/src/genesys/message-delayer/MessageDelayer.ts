@@ -1,5 +1,5 @@
-import { EventEmitter } from 'events';
-import { Response } from '../Response';
+import type { EventEmitter } from 'node:events';
+import type { Response } from '../Response.js';
 
 /**
  * Provides the ability to delay messages for the purpose of re-ordering them.

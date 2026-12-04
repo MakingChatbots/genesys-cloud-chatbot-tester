@@ -1,16 +1,16 @@
-import { describe, vi, beforeEach, afterEach, test, expect, MockedFunction } from 'vitest';
-import { accessSync, readFileSync } from 'node:fs';
-import { Command } from 'commander';
+import type { accessSync, readFileSync } from 'node:fs';
 import {
   Conversation,
   WebMessageServerFixture,
   WebMessengerGuestSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import stripAnsi from 'strip-ansi';
+import { Command } from 'commander';
 import getPort from 'get-port';
+import stripAnsi from 'strip-ansi';
+import { afterEach, beforeEach, describe, expect, type MockedFunction, test, vi } from 'vitest';
 import WebSocket from 'ws';
-import { waitForMs } from '../../fixtures/wait.js';
 import { createCli } from '../../../src/createCli.js';
+import { waitForMs } from '../../fixtures/wait.js';
 
 const timeout = 50000;
 describe(

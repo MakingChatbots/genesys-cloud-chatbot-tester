@@ -1,8 +1,8 @@
-import fs, { accessSync } from 'node:fs';
+import fs, { type accessSync } from 'node:fs';
 import { InvalidOptionArgumentError } from 'commander';
 
 export function readableFileValidator(fsAccessSync: typeof accessSync) {
-  return function (filePath: string): string {
+  return (filePath: string): string => {
     try {
       fsAccessSync(filePath, fs.constants.R_OK);
     } catch {

@@ -16,14 +16,15 @@
   "scripts": {
     "test": "npm test -w packages/genesys-cloud-chatbot-tester -w packages/genesys-cloud-chatbot-tester-cli",
     "clean": "npm run clean --workspaces --if-present",
-    "lint": "npm run lint --workspaces --if-present",
-    "lint:fix": "npm run lint:fix --workspaces --if-present",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
     "build": "npm run build --workspaces --if-present",
     "build:docs": "npm run build:readme && cp README.md packages/genesys-cloud-chatbot-tester-cli/README.md && typedoc && npm run build:readme --workspaces --if-present",
     "build:readme": "build-readme ./README.md https://github.com/makingchatbots/genesys-cloud-chatbot-tester/tree/main",
     "publish": "npm publish -w packages/genesys-cloud-chatbot-tester -w packages/genesys-cloud-chatbot-tester-cli --access public"
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "@ikerin/build-readme": "^1.1.1",
     "typedoc": "^0.28.20",
     "typedoc-plugin-markdown": "^4.14.1",

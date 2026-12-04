@@ -1,6 +1,6 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction } from 'vitest';
-import { accessSync, readFileSync } from 'node:fs';
+import type { accessSync, readFileSync } from 'node:fs';
 import { Command } from 'commander';
+import { beforeEach, describe, expect, type MockedFunction, test, vi } from 'vitest';
 import { createCli } from '../../../../src/createCli.js';
 
 describe('Test-script read from disk', () => {

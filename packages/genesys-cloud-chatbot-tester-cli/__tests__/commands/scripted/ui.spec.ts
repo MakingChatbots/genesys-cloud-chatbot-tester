@@ -1,8 +1,11 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from 'vitest';
-import { accessSync, readFileSync } from 'node:fs';
+import type { accessSync, readFileSync } from 'node:fs';
+import type {
+  Conversation,
+  WebMessengerSession,
+} from '@makingchatbots/genesys-cloud-chatbot-tester';
 import { Command } from 'commander';
-import { Conversation, WebMessengerSession } from '@makingchatbots/genesys-cloud-chatbot-tester';
 import stripAnsi from 'strip-ansi';
+import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
 import { createCli } from '../../../src/createCli.js';
 
 describe('Test script YAML loaded', () => {

@@ -1,33 +1,35 @@
-import { Command } from 'commander';
 import { accessSync, readFileSync, writeFileSync } from 'node:fs';
-
 import {
   Conversation,
-  SessionConfig,
+  type SessionConfig,
   SessionTranscriber,
-  TranscribedMessage,
+  type TranscribedMessage,
   WebMessengerGuestSession,
-  WebMessengerSession,
+  type WebMessengerSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import { DisconnectError } from '@makingchatbots/genesys-cloud-chatbot-tester/lib/Conversation.js';
+import { Command } from 'commander';
+import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
+import { writableDirValidator } from '../../fileSystem/writableDirValidator.js';
+import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
+import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
+import type {
+  ChatCompletionClient,
+  Utterance,
+} from './chatCompletionClients/chatCompletionClient.js';
+import * as openAi from './chatCompletionClients/chatGpt/createChatCompletionClient.js';
+import { validateOpenAiEnvVariables } from './chatCompletionClients/chatGpt/validateOpenAiEnvVariables.js';
+import * as googleGemini from './chatCompletionClients/googleGemini/createChatCompletionClient.js';
+import { saveOutputJs } from './output/saveOutputJson.js';
+import { promptGenerator } from './prompt/generation/promptGenerator.js';
+import {
+  type ShouldEndConversationResult,
+  shouldEndConversation,
+} from './prompt/shouldEndConversation.js';
+import { SupportedAiProviders } from './testScript/modelTypes.js';
+import { validatePromptScript } from './testScript/validatePromptScript.js';
 import { Ui } from './ui.js';
 import { validateSessionConfig } from './validateSessionConfig.js';
-import {
-  shouldEndConversation,
-  ShouldEndConversationResult,
-} from './prompt/shouldEndConversation.js';
-import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
-import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
-import { validatePromptScript } from './testScript/validatePromptScript.js';
-import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
-import { SupportedAiProviders } from './testScript/modelTypes.js';
-import * as googleGemini from './chatCompletionClients/googleGemini/createChatCompletionClient.js';
-import * as openAi from './chatCompletionClients/chatGpt/createChatCompletionClient.js';
-import { ChatCompletionClient, Utterance } from './chatCompletionClients/chatCompletionClient.js';
-import { validateOpenAiEnvVariables } from './chatCompletionClients/chatGpt/validateOpenAiEnvVariables.js';
-import { promptGenerator } from './prompt/generation/promptGenerator.js';
-import { writableDirValidator } from '../../fileSystem/writableDirValidator.js';
-import { saveOutputJs } from './output/saveOutputJson.js';
-import { DisconnectError } from '@makingchatbots/genesys-cloud-chatbot-tester/lib/Conversation.js';
 
 export interface AiTestCommandDependencies {
   command?: Command;

@@ -1,5 +1,5 @@
-import Joi, { ValidationError } from 'joi';
-import { TestScriptFile } from './parseTestScript.js';
+import Joi, { type ValidationError } from 'joi';
+import type { TestScriptFile } from './parseTestScript.js';
 
 const schema = Joi.object({
   config: Joi.object({
@@ -33,7 +33,8 @@ interface ValidateTestScriptInvalidResult {
 }
 
 export type ValidateTestScriptResult =
-  ValidateTestScriptValidResult | ValidateTestScriptInvalidResult;
+  | ValidateTestScriptValidResult
+  | ValidateTestScriptInvalidResult;
 
 export function validateTestScript(testScript: unknown): ValidateTestScriptResult {
   const { error, value } = schema.validate(testScript);

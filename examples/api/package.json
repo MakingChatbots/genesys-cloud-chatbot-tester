@@ -3,8 +3,6 @@
   "description": "Example of interacting with Web Messenger deployment using Vitest, TS and JS",
   "private": true,
   "scripts": {
-    "lint": "eslint . --ext .ts",
-    "lint:fix": "eslint . --ignore-pattern 'lib/*' --fix",
     "test": "vitest __tests__",
     "test:js": "node ../api/src/js-script.js",
     "test:ts": "node -r ts-node/register ../api/src/ts-script.ts"
@@ -12,13 +10,7 @@
   "devDependencies": {
     "@makingchatbots/genesys-cloud-chatbot-tester": "3.0.0",
     "@types/node": "^24.19.4",
-    "@typescript-eslint/eslint-plugin": "latest",
-    "@typescript-eslint/parser": "latest",
     "dotenv": "^18.0.10",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
-    "eslint-plugin-prettier": "^5.5.7",
-    "prettier": "3.10.2",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

@@ -1,9 +1,9 @@
-import { ShouldEndConversationEndedResult } from '../prompt/shouldEndConversation.js';
-import { writeFileSync } from 'node:fs';
-import { AiOutputFormat } from './AiOutputFormat.js';
-import { PromptGeneratorResult } from '../prompt/generation/promptGenerator.js';
+import type { writeFileSync } from 'node:fs';
 import path from 'node:path';
-import { Utterance } from '../chatCompletionClients/chatCompletionClient.js';
+import type { Utterance } from '../chatCompletionClients/chatCompletionClient.js';
+import type { PromptGeneratorResult } from '../prompt/generation/promptGenerator.js';
+import type { ShouldEndConversationEndedResult } from '../prompt/shouldEndConversation.js';
+import type { AiOutputFormat } from './AiOutputFormat.js';
 import { createFilename } from './createFilename.js';
 
 export interface SaveOutputJsResultSuccess {

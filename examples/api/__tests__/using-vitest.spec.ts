@@ -1,14 +1,13 @@
 import {
   Conversation,
-  WebMessengerGuestSession,
   SessionTranscriber,
+  WebMessengerGuestSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { describe, afterEach, test, expect } from 'vitest';
+import { afterEach, describe, expect, test } from 'vitest';
 
 // Set realistic timeout value for a Web Messenger conversation
 const timeout = 20000; // 20s
 
-// eslint-disable-next-line @typescript-eslint/no-require-imports
 require('dotenv').config({ path: '../../.env', quiet: true });
 
 describe(

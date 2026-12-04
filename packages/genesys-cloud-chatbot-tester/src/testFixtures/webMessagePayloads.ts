@@ -1,4 +1,4 @@
-import { StructuredMessage, SessionResponse } from '../index';
+import type { SessionResponse, StructuredMessage } from '../index.js';
 
 /**
  * Payloads taken from real interactions

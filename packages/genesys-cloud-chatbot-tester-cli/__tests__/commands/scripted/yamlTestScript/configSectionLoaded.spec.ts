@@ -1,9 +1,9 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from 'vitest';
-import { ScriptedTestCommandDependencies } from '../../../../src/commands/scriptedTest/createScriptedTestCommand.js';
-import { readFileSync } from 'node:fs';
+import type { readFileSync } from 'node:fs';
+import type { ReorderedMessageDelayer } from '@makingchatbots/genesys-cloud-chatbot-tester';
 import { Command } from 'commander';
+import { beforeEach, describe, expect, type Mocked, type MockedFunction, test, vi } from 'vitest';
+import type { ScriptedTestCommandDependencies } from '../../../../src/commands/scriptedTest/createScriptedTestCommand.js';
 import { createCli } from '../../../../src/createCli.js';
-import { ReorderedMessageDelayer } from '@makingchatbots/genesys-cloud-chatbot-tester';
 
 describe('Session Config', () => {
   let fsReadFileSync: MockedFunction<typeof readFileSync>;

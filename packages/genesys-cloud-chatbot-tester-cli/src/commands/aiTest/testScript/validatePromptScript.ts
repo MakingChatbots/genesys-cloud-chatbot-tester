@@ -1,6 +1,6 @@
-import { ValidationError } from 'joi';
-import { TestPromptFile } from './modelTypes.js';
+import type { ValidationError } from 'joi';
 import { schema } from './modelSchema.js';
+import type { TestPromptFile } from './modelTypes.js';
 
 interface ValidatePromptScriptValidResult {
   validPromptScript: TestPromptFile;
@@ -13,7 +13,8 @@ interface ValidatePromptScriptInvalidResult {
 }
 
 export type ValidatePromptScriptResult =
-  ValidatePromptScriptValidResult | ValidatePromptScriptInvalidResult;
+  | ValidatePromptScriptValidResult
+  | ValidatePromptScriptInvalidResult;
 
 export function validatePromptScript(testScript: unknown): ValidatePromptScriptResult {
   const { error, value } = schema.validate(testScript);

@@ -3,12 +3,8 @@
   "readme": "none",
   "out": "docs/api",
   "excludeInternal": true,
-  "entryPoints": [
-    "packages/genesys-cloud-chatbot-tester/src/index.ts"
-  ],
-  "plugin": [
-    "typedoc-plugin-markdown"
-  ],
+  "entryPoints": ["packages/genesys-cloud-chatbot-tester/src/index.ts"],
+  "plugin": ["typedoc-plugin-markdown"],
   "gitRevision": "main",
   "excludePrivate": true,
   "categorizeByGroup": true

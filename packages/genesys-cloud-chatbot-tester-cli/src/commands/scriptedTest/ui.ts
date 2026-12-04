@@ -1,17 +1,17 @@
-import chalk from 'chalk';
-import { TestScriptScenario } from './testScript/parseTestScript.js';
 import {
   BotDisconnectedWaitingForResponseError,
   TimeoutWaitingForResponseError,
-  TranscribedMessage,
+  type TranscribedMessage,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { ValidationError } from 'joi';
-import { ScenarioError, ScenarioSuccess } from './ScenarioResult.js';
+import chalk from 'chalk';
 import humanizeDuration from 'humanize-duration';
-import {
+import type { ValidationError } from 'joi';
+import type {
   ConversationIdGetterFailure,
   PreflightError,
 } from '../../genesysPlatform/messageIdToConversationIdFactory.js';
+import type { ScenarioError, ScenarioSuccess } from './ScenarioResult.js';
+import type { TestScriptScenario } from './testScript/parseTestScript.js';
 
 export class Ui {
   /**
@@ -105,7 +105,7 @@ export class Ui {
 
   public async scenarioTestResult(result: ScenarioError | ScenarioSuccess): Promise<string> {
     let suffix = '';
-    let conversationIdFailure: ConversationIdGetterFailure | undefined = undefined;
+    let conversationIdFailure: ConversationIdGetterFailure | undefined;
     if (result.conversationId.associateId) {
       const conversationIdResult = await result.conversationId.conversationIdGetter();
       if (conversationIdResult.successful) {

@@ -1,14 +1,14 @@
-import { describe, beforeEach, afterEach, test, expect } from 'vitest';
+import FakeTimers from '@sinonjs/fake-timers';
+import getPort from 'get-port';
+import { afterEach, beforeEach, describe, expect, test } from 'vitest';
+import WebSocket from 'ws';
 import {
   Conversation,
-  WebMessageServerConnectionFixture,
+  type WebMessageServerConnectionFixture,
   WebMessageServerFixture,
   WebMessengerGuestSession,
-} from '../src';
-import WebSocket from 'ws';
-import getPort from 'get-port';
-import { NoDelay } from './fixtures/NoDelay';
-import FakeTimers from '@sinonjs/fake-timers';
+} from '../src/index.js';
+import { NoDelay } from './fixtures/NoDelay.js';
 
 describe('Conversation', () => {
   let genesysServerFixture: WebMessageServerFixture;
@@ -109,8 +109,7 @@ Received before disconnection:
       await new Promise<void>((resolve) => session.on('structuredMessage', resolve));
 
     const clock = FakeTimers.createClock();
-    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-    // @ts-ignore
+    // @ts-expect-error
     const conversation = new Conversation(session, clock.setTimeout, clock.clearTimeout);
 
     serverConnection.simulateSessionResponseMessage();

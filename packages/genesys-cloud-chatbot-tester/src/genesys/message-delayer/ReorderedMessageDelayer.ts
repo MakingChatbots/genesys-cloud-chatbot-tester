@@ -1,11 +1,11 @@
-import { EventEmitter } from 'events';
+import { EventEmitter } from 'node:events';
+import { setInterval } from 'node:timers';
 import debug from 'debug';
-import { Response } from '../Response';
-import { setInterval } from 'timers';
-import { orderByTimestamp } from './orderByTimestamp';
-import { MessageDelayer } from './MessageDelayer';
-import { isStructuredMessage } from '../WebMessengerGuestSession';
-import { StructuredMessage } from '../StructuredMessage';
+import type { Response } from '../Response.js';
+import type { StructuredMessage } from '../StructuredMessage.js';
+import { isStructuredMessage } from '../WebMessengerGuestSession.js';
+import type { MessageDelayer } from './MessageDelayer.js';
+import { orderByTimestamp } from './orderByTimestamp.js';
 
 export interface ReceivedMsg<T extends StructuredMessage | Response<unknown>> {
   received: Date;
@@ -116,7 +116,7 @@ export class ReorderedMessageDelayer extends EventEmitter implements MessageDela
     this.messages = result.responses;
 
     if (isStructuredMessage(this.messages[0].response)) {
-      const now = new Date().getTime();
+      const now = Date.now();
       const ageOfMessageInMs = now - this.messages[0].received.getTime();
       if (ageOfMessageInMs >= this.delayBeforeEmittingInMs) {
         const message = this.messages.shift()?.response;

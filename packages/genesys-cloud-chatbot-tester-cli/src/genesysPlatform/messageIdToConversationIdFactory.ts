@@ -1,8 +1,8 @@
-import * as platformClient from 'purecloud-platform-client-v2';
-import {
+import type {
   StructuredMessage,
   WebMessengerSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import type * as platformClient from 'purecloud-platform-client-v2';
 
 type PreflightResult = Record<string, unknown>;
 
@@ -85,7 +85,8 @@ export interface ConversationIdGetterFailure {
 }
 
 export type ConversationIdGetterResponse =
-  ConversationIdGetterSuccess | ConversationIdGetterFailure;
+  | ConversationIdGetterSuccess
+  | ConversationIdGetterFailure;
 
 export function createConversationIdGetter(
   session: WebMessengerSession,
@@ -97,7 +98,7 @@ export function createConversationIdGetter(
     messageId = msg.body.id;
   });
 
-  let conversationId: string | undefined = undefined;
+  let conversationId: string | undefined;
   return async (): Promise<ConversationIdGetterResponse> => {
     if (!messageId) {
       return {

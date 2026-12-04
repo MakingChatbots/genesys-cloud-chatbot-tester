@@ -1,4 +1,4 @@
-import Joi, { ValidationError } from 'joi';
+import Joi, { type ValidationError } from 'joi';
 
 const schema = Joi.object()
   .keys({

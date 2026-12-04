@@ -1,11 +1,7 @@
-import { EventEmitter } from 'events';
-import { MessageDelayer, Response } from '../../src';
+import { EventEmitter } from 'node:events';
+import type { MessageDelayer, Response } from '../../src/index.js';
 
 export class NoDelay extends EventEmitter implements MessageDelayer {
-  constructor() {
-    super();
-  }
-
   public add(message: Response<unknown>): void {
     this.emit('message', message);
   }

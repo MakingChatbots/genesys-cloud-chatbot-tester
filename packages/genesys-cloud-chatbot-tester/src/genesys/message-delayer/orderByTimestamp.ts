@@ -1,7 +1,7 @@
-import { StructuredMessage } from '../StructuredMessage';
-import { isStructuredMessage } from '../WebMessengerGuestSession';
-import { Response } from '../Response';
-import { ReceivedMsg } from './ReorderedMessageDelayer';
+import type { Response } from '../Response.js';
+import type { StructuredMessage } from '../StructuredMessage.js';
+import { isStructuredMessage } from '../WebMessengerGuestSession.js';
+import type { ReceivedMsg } from './ReorderedMessageDelayer.js';
 
 export interface orderByTimestampResult {
   wasRearranged: boolean;

@@ -1,4 +1,4 @@
-import { AiScenarioSetupSection } from '../../testScript/modelTypes.js';
+import type { AiScenarioSetupSection } from '../../testScript/modelTypes.js';
 import { replacePlaceholders } from './replacePlaceholders.js';
 
 export interface PromptGeneratorResult {

@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, type Mock, MockedFunction, test, vi } from 'vitest';
+import type { writeFileSync } from 'node:fs';
 import { Command } from 'commander';
-import { createCli } from '../../../src/createCli.js';
-import { writeFileSync } from 'node:fs';
 import stripAnsi from 'strip-ansi';
+import { beforeEach, describe, expect, type Mock, type MockedFunction, test, vi } from 'vitest';
+import { createCli } from '../../../src/createCli.js';
 
 const yamlFileContents = `
 config:

@@ -1,7 +1,7 @@
-import { describe, vi, beforeEach, test, expect, MockedFunction } from 'vitest';
-import { readFileSync } from 'node:fs';
+import type { readFileSync } from 'node:fs';
 import { Command } from 'commander';
 import stripAnsi from 'strip-ansi';
+import { beforeEach, describe, expect, type MockedFunction, test, vi } from 'vitest';
 import { createCli } from '../../../../../src/createCli.js';
 
 describe('Scenario Section Validated', () => {

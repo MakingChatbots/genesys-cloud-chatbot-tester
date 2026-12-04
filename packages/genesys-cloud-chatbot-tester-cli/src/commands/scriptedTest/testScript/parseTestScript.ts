@@ -1,4 +1,4 @@
-import { Conversation, SessionConfig } from '@makingchatbots/genesys-cloud-chatbot-tester';
+import type { Conversation, SessionConfig } from '@makingchatbots/genesys-cloud-chatbot-tester';
 
 export type TestScriptFileScenarioStep =
   | {
