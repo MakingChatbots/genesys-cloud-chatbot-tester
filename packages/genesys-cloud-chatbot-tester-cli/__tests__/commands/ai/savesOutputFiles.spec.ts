@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, type Mock, MockedFunction, test, vi } from 'vitest';
 import { Command } from 'commander';
-import { createCli } from '../../../src/createCli';
+import { createCli } from '../../../src/createCli.js';
 import { writeFileSync } from 'node:fs';
 import stripAnsi from 'strip-ansi';
 

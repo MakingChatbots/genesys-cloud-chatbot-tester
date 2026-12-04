@@ -1,5 +1,5 @@
-import { AiScenarioSetupSection } from '../../testScript/modelTypes';
-import { replacePlaceholders } from './replacePlaceholders';
+import { AiScenarioSetupSection } from '../../testScript/modelTypes.js';
+import { replacePlaceholders } from './replacePlaceholders.js';
 
 export interface PromptGeneratorResult {
   placeholderValues: Record<string, string>;

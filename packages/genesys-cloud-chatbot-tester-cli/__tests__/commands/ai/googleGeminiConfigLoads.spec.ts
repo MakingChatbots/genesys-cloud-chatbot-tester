@@ -1,10 +1,10 @@
 import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { Command } from 'commander';
-import { createCli } from '../../../src/createCli';
-import { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient';
+import { createCli } from '../../../src/createCli.js';
+import { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient.js';
 import stripAnsi from 'strip-ansi';
-import * as googleGemini from '../../../src/commands/aiTest/chatCompletionClients/googleGemini/createChatCompletionClient';
+import * as googleGemini from '../../../src/commands/aiTest/chatCompletionClients/googleGemini/createChatCompletionClient.js';
 
 describe('Google Gemini config', () => {
   let fsReadFileSync: MockedFunction<typeof readFileSync>;

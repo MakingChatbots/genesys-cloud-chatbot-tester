@@ -1,8 +1,8 @@
 import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from 'vitest';
-import { ScriptedTestCommandDependencies } from '../../../../src/commands/scriptedTest/createScriptedTestCommand';
+import { ScriptedTestCommandDependencies } from '../../../../src/commands/scriptedTest/createScriptedTestCommand.js';
 import { readFileSync } from 'node:fs';
 import { Command } from 'commander';
-import { createCli } from '../../../../src/createCli';
+import { createCli } from '../../../../src/createCli.js';
 import { ReorderedMessageDelayer } from '@makingchatbots/genesys-cloud-chatbot-tester';
 
 describe('Session Config', () => {

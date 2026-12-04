@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { replacePlaceholders } from './replacePlaceholders';
+import { replacePlaceholders } from './replacePlaceholders.js';
 
 test('Placeholders are replaced', () => {
   expect(

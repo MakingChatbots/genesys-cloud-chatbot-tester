@@ -9,8 +9,8 @@ import {
 import stripAnsi from 'strip-ansi';
 import getPort from 'get-port';
 import WebSocket from 'ws';
-import { waitForMs } from '../../fixtures/wait';
-import { createCli } from '../../../src/createCli';
+import { waitForMs } from '../../fixtures/wait.js';
+import { createCli } from '../../../src/createCli.js';
 
 const timeout = 50000;
 describe(

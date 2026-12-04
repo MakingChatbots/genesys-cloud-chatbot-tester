@@ -1,7 +1,7 @@
 import { describe, vi, beforeEach, test, expect, Mocked, MockedFunction } from 'vitest';
 import { Command } from 'commander';
-import { createCli } from '../../../src/createCli';
-import { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient';
+import { createCli } from '../../../src/createCli.js';
+import { ChatCompletionClient } from '../../../src/commands/aiTest/chatCompletionClients/chatCompletionClient.js';
 import { readFileSync } from 'node:fs';
 
 describe('ChatGPT config', () => {

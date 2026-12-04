@@ -1,17 +1,17 @@
 import chalk from 'chalk';
-import { TestScriptScenario } from './testScript/parseTestScript';
+import { TestScriptScenario } from './testScript/parseTestScript.js';
 import {
   BotDisconnectedWaitingForResponseError,
   TimeoutWaitingForResponseError,
   TranscribedMessage,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
 import { ValidationError } from 'joi';
-import { ScenarioError, ScenarioSuccess } from './ScenarioResult';
+import { ScenarioError, ScenarioSuccess } from './ScenarioResult.js';
 import humanizeDuration from 'humanize-duration';
 import {
   ConversationIdGetterFailure,
   PreflightError,
-} from '../../genesysPlatform/messageIdToConversationIdFactory';
+} from '../../genesysPlatform/messageIdToConversationIdFactory.js';
 
 export class Ui {
   /**

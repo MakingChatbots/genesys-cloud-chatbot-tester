@@ -2,7 +2,7 @@ import { describe, vi, beforeEach, test, expect, MockedFunction, Mocked } from '
 import { accessSync, readFileSync } from 'node:fs';
 import { Command } from 'commander';
 import { Conversation, WebMessengerSession } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { createCli } from '../../../../../src/createCli';
+import { createCli } from '../../../../../src/createCli.js';
 import { when } from 'vitest-when';
 
 describe('Test script YAML loaded', () => {

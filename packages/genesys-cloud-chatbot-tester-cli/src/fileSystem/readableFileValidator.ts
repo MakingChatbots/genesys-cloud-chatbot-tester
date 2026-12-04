@@ -1,12 +1,12 @@
 import fs, { accessSync } from 'node:fs';
-import commander from 'commander';
+import { InvalidOptionArgumentError } from 'commander';
 
 export function readableFileValidator(fsAccessSync: typeof accessSync) {
   return function (filePath: string): string {
     try {
       fsAccessSync(filePath, fs.constants.R_OK);
     } catch {
-      throw new commander.InvalidOptionArgumentError(`File '${filePath}' is not readable`);
+      throw new InvalidOptionArgumentError(`File '${filePath}' is not readable`);
     }
     return filePath;
   };

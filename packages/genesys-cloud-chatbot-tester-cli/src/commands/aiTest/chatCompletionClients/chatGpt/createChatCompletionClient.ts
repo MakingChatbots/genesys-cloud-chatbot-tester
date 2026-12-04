@@ -3,9 +3,9 @@ import {
   ChatCompletionClient,
   PreflightResult,
   Utterance,
-} from '../chatCompletionClient';
+} from '../chatCompletionClient.js';
 import OpenAI from 'openai';
-import { ChatGptConfig } from '../../testScript/modelTypes';
+import { ChatGptConfig } from '../../testScript/modelTypes.js';
 
 export function createChatCompletionClient(
   { model = 'gpt-5' }: ChatGptConfig,

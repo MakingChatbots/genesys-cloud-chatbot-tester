@@ -1,10 +1,10 @@
-import { ShouldEndConversationEndedResult } from '../prompt/shouldEndConversation';
+import { ShouldEndConversationEndedResult } from '../prompt/shouldEndConversation.js';
 import { writeFileSync } from 'node:fs';
-import { AiOutputFormat } from './AiOutputFormat';
-import { PromptGeneratorResult } from '../prompt/generation/promptGenerator';
+import { AiOutputFormat } from './AiOutputFormat.js';
+import { PromptGeneratorResult } from '../prompt/generation/promptGenerator.js';
 import path from 'node:path';
-import { Utterance } from '../chatCompletionClients/chatCompletionClient';
-import { createFilename } from './createFilename';
+import { Utterance } from '../chatCompletionClients/chatCompletionClient.js';
+import { createFilename } from './createFilename.js';
 
 export interface SaveOutputJsResultSuccess {
   successful: true;

@@ -2,11 +2,11 @@ import { Command } from 'commander';
 import {
   createScriptedTestCommand,
   ScriptedTestCommandDependencies,
-} from './commands/scriptedTest/createScriptedTestCommand';
+} from './commands/scriptedTest/createScriptedTestCommand.js';
 import {
   createAiTestCommand,
   AiTestCommandDependencies,
-} from './commands/aiTest/createAiTestCommand';
+} from './commands/aiTest/createAiTestCommand.js';
 
 export function createCli(
   command: Command = new Command(),

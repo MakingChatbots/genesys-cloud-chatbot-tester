@@ -1,5 +1,5 @@
 import Joi from 'joi';
-import { SupportedAiProviders, TestPromptFile } from './modelTypes';
+import { SupportedAiProviders, TestPromptFile } from './modelTypes.js';
 
 export const schema = Joi.object<TestPromptFile>({
   config: Joi.object({

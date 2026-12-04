@@ -1,6 +1,7 @@
 {
   "name": "@makingchatbots/genesys-cloud-chatbot-tester-cli",
   "version": "4.0.0",
+  "type": "module",
   "main": "lib/index.js",
   "types": "lib/index.d.ts",
   "license": "Apache-2.0",
@@ -28,11 +29,11 @@
     "test": "vitest run",
     "lint": "eslint . --ignore-pattern 'lib/*'",
     "lint:fix": "eslint . --ignore-pattern 'lib/*' --fix",
-    "test:execute:scripted": "ts-node src/index.ts scripted ../../examples/cli-scripted-tests/example-pass.yml -id $DEPLOYMENT_ID -r $REGION -p 10",
-    "test:execute:scripted:help": "ts-node src/index.ts --help",
-    "test:execute:ai": "ts-node src/index.ts ai $TEST_FILE_PATH -id $DEPLOYMENT_ID -r $REGION -o ./test-outputs",
-    "test:execute:ai:help": "ts-node src/index.ts ai --help",
-    "test:execute:help": "ts-node src/index.ts --help"
+    "test:execute:scripted": "tsx src/index.ts scripted ../../examples/cli-scripted-tests/example-pass.yml -id $DEPLOYMENT_ID -r $REGION -p 10",
+    "test:execute:scripted:help": "tsx src/index.ts --help",
+    "test:execute:ai": "tsx src/index.ts ai $TEST_FILE_PATH -id $DEPLOYMENT_ID -r $REGION -o ./test-outputs",
+    "test:execute:ai:help": "tsx src/index.ts ai --help",
+    "test:execute:help": "tsx src/index.ts --help"
   },
   "bin": {
     "genesys-cloud-chatbot-tester": "lib/index.js"
@@ -60,7 +61,7 @@
     "get-port": "^7.2.0",
     "prettier": "3.10.2",
     "strip-ansi": "^7.2.0",
-    "ts-node": "^10.9.2",
+    "tsx": "^4.23.15",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.74.0",
     "vitest": "^5.1.2",

@@ -5,8 +5,8 @@ import {
   CustomerUtterance,
   PreflightResult,
   Utterance,
-} from '../chatCompletionClient';
-import { GoogleGeminiConfig } from '../../testScript/modelTypes';
+} from '../chatCompletionClient.js';
+import { GoogleGeminiConfig } from '../../testScript/modelTypes.js';
 
 export function createChatCompletionClient({
   model,

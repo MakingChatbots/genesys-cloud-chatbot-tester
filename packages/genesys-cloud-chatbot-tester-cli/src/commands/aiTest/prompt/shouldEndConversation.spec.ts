@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { shouldEndConversation } from './shouldEndConversation';
+import { shouldEndConversation } from './shouldEndConversation.js';
 
 test('conversation ended when ChatGPT says special word', () => {
   const wordToIndicateEnd = 'WRONG';

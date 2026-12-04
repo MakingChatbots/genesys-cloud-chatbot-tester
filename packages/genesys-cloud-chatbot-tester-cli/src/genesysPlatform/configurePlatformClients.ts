@@ -1,4 +1,4 @@
-import * as platformClient from 'purecloud-platform-client-v2';
+import platformClient from 'purecloud-platform-client-v2';
 
 interface GenesysPlatformApiAuth {
   region: string;

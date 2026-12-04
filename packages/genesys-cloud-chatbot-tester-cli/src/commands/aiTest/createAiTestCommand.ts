@@ -9,22 +9,25 @@ import {
   WebMessengerGuestSession,
   WebMessengerSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { Ui } from './ui';
-import { validateSessionConfig } from './validateSessionConfig';
-import { shouldEndConversation, ShouldEndConversationResult } from './prompt/shouldEndConversation';
-import { readableFileValidator } from '../../fileSystem/readableFileValidator';
-import { createYamlFileReader } from '../../fileSystem/yamlFileReader';
-import { validatePromptScript } from './testScript/validatePromptScript';
-import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError';
-import { SupportedAiProviders } from './testScript/modelTypes';
-import * as googleGemini from './chatCompletionClients/googleGemini/createChatCompletionClient';
-import * as openAi from './chatCompletionClients/chatGpt/createChatCompletionClient';
-import { ChatCompletionClient, Utterance } from './chatCompletionClients/chatCompletionClient';
-import { validateOpenAiEnvVariables } from './chatCompletionClients/chatGpt/validateOpenAiEnvVariables';
-import { promptGenerator } from './prompt/generation/promptGenerator';
-import { writableDirValidator } from '../../fileSystem/writableDirValidator';
-import { saveOutputJs } from './output/saveOutputJson';
-import { DisconnectError } from '@makingchatbots/genesys-cloud-chatbot-tester/lib/Conversation';
+import { Ui } from './ui.js';
+import { validateSessionConfig } from './validateSessionConfig.js';
+import {
+  shouldEndConversation,
+  ShouldEndConversationResult,
+} from './prompt/shouldEndConversation.js';
+import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
+import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
+import { validatePromptScript } from './testScript/validatePromptScript.js';
+import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
+import { SupportedAiProviders } from './testScript/modelTypes.js';
+import * as googleGemini from './chatCompletionClients/googleGemini/createChatCompletionClient.js';
+import * as openAi from './chatCompletionClients/chatGpt/createChatCompletionClient.js';
+import { ChatCompletionClient, Utterance } from './chatCompletionClients/chatCompletionClient.js';
+import { validateOpenAiEnvVariables } from './chatCompletionClients/chatGpt/validateOpenAiEnvVariables.js';
+import { promptGenerator } from './prompt/generation/promptGenerator.js';
+import { writableDirValidator } from '../../fileSystem/writableDirValidator.js';
+import { saveOutputJs } from './output/saveOutputJson.js';
+import { DisconnectError } from '@makingchatbots/genesys-cloud-chatbot-tester/lib/Conversation.js';
 
 export interface AiTestCommandDependencies {
   command?: Command;

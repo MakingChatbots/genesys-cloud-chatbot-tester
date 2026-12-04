@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { containsTerminatingPhrases } from './containsTerminatingPhrases';
+import { containsTerminatingPhrases } from './containsTerminatingPhrases.js';
 
 test('failure phrase detected', () => {
   const result = containsTerminatingPhrases('This was a failure', {

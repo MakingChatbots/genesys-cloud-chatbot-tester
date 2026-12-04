@@ -3,9 +3,9 @@ import { Listr } from 'listr2';
 import * as commander from 'commander';
 import { Command } from 'commander';
 import { accessSync, readFileSync } from 'node:fs';
-import { readableFileValidator } from '../../fileSystem/readableFileValidator';
-import { createYamlFileReader } from '../../fileSystem/yamlFileReader';
-import { extractScenarios } from './testScript/parseTestScript';
+import { readableFileValidator } from '../../fileSystem/readableFileValidator.js';
+import { createYamlFileReader } from '../../fileSystem/yamlFileReader.js';
+import { extractScenarios } from './testScript/parseTestScript.js';
 import {
   Conversation,
   ReorderedMessageDelayer,
@@ -15,18 +15,18 @@ import {
   WebMessengerGuestSession,
   WebMessengerSession,
 } from '@makingchatbots/genesys-cloud-chatbot-tester';
-import { Ui } from './ui';
-import { validateSessionConfig } from './testScript/validateSessionConfig';
-import { validateTestScript } from './testScript/validateTestScript';
-import { ScenarioError, ScenarioSuccess } from './ScenarioResult';
-import { validateGenesysEnvVariables } from '../../genesysPlatform/validateGenesysEnvVariables';
+import { Ui } from './ui.js';
+import { validateSessionConfig } from './testScript/validateSessionConfig.js';
+import { validateTestScript } from './testScript/validateTestScript.js';
+import { ScenarioError, ScenarioSuccess } from './ScenarioResult.js';
+import { validateGenesysEnvVariables } from '../../genesysPlatform/validateGenesysEnvVariables.js';
 import {
   createConversationIdGetter,
   messageIdToConversationIdFactory,
   MessageIdToConvoIdClient,
-} from '../../genesysPlatform/messageIdToConversationIdFactory';
-import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError';
-import { RetryTask, tryableTask } from './taskRetry';
+} from '../../genesysPlatform/messageIdToConversationIdFactory.js';
+import { CommandExpectedlyFailedError } from '../CommandExpectedlyFailedError.js';
+import { RetryTask, tryableTask } from './taskRetry.js';
 
 function parsePositiveInt(value: string) {
   const parsedValue = parseInt(value, 10);

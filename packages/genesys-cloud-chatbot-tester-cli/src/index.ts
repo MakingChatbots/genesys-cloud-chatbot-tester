@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-import { createCli } from './createCli';
-import { CommandExpectedlyFailedError } from './commands/CommandExpectedlyFailedError';
+import { createCli } from './createCli.js';
+import { CommandExpectedlyFailedError } from './commands/CommandExpectedlyFailedError.js';
 
 createCli()
   .parseAsync(process.argv)
